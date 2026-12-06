@@ -2,7 +2,7 @@
 
 Trademark news and analysis, live at [distinctive-mark.com](https://distinctive-mark.com). The newsroom (CMS) is at `/newsroom`.
 
-This repository holds only what is specific to Distinctive Mark: the brand and backend configuration, the content model, the public front end (page compositions, markup, styles, client script) and the Tactus procedure that drafts TTAB ruling pages. The engine is not here. It comes from [Papyrus](https://github.com/AnthusAI/Papyrus), pinned exactly: the `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package, currently `5.67.0`. Procedures run on Tactus. Never copy Papyrus code into this repository; fix it in Papyrus and bump the pins.
+This repository holds only what is specific to Distinctive Mark: the brand and backend configuration, the content model, the public front end (page compositions, markup, styles, client script) and the Tactus procedure that drafts TTAB ruling pages. The engine is not here. It comes from [Papyrus](https://github.com/AnthusAI/Papyrus), pinned exactly: the `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package, currently `5.85.2`. Procedures run on Tactus. Never copy Papyrus code into this repository; fix it in Papyrus and bump the pins.
 
 ## Where it runs
 
@@ -28,12 +28,14 @@ The newsroom app needs a backend's `amplify_outputs.json` (gitignored):
 
 ```bash
 npm ci
-npm run dev
+npm run dev          # http://localhost:3001
 ```
+
+Develop and verify locally; do not deploy to see whether something works. The development policy is in [`AGENTS.md`](AGENTS.md).
 
 ## How a change ships
 
-Branch from `main`, open a pull request into `main`, merge. The "CI and deploy" workflow (`.github/workflows/deploy.yml`) runs the TypeScript check and the Python tests on every pull request. On a push to `main` it then deploys to Amplify over GitHub OIDC; no AWS keys are stored. Papyrus releases are cut in the Papyrus repository by semantic-release; this repository picks one up by editing the pin (see `AGENTS.md`).
+Branch from `develop`, open a pull request into `develop`, merge (nothing builds in Amplify). A release, `develop` merged into `main` once or twice a day, deploys. The "CI and deploy" workflow (`.github/workflows/deploy.yml`) runs the TypeScript check and the Python tests on every pull request. On a push to `main` it then deploys to Amplify over GitHub OIDC; no AWS keys are stored. Papyrus releases are cut in the Papyrus repository by semantic-release; this repository picks one up by editing the pin (see `AGENTS.md`).
 
 ## Where to look next
 
