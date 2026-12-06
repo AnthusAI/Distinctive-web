@@ -1,3 +1,4 @@
+-- papyrus-procedure-kind: distinctive.ruling.fact-check
 -- Distinctive Mark: ruling fact check stage bot.
 --
 -- Runs when a ruling story enters the reporting stage. Follows the ruling-fact-check skill
