@@ -42,7 +42,6 @@ export default defineSite({
         sendingDomain: "distinctive-mark.com",
         fromAddress: "newsletter@distinctive-mark.com",
         fromName: "Distinctive Mark",
-        instantAlerts: false,
         itemUrlStyle: "directory",
         theme: {
           accent: "#1D3FD8",
@@ -60,6 +59,7 @@ export default defineSite({
             kind: "roundup",
             schedule: { draft: "cron(0 12 ? * SUN *)", timezone: "America/New_York" },
             issueType: "newsletter_issue",
+            types: ["article"],
             archivePath: "/docket/",
           },
           {

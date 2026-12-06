@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "procedures": {
+    "distinctive.ttab.ruling-analysis": "procedures/ttab_ruling_analysis.tac",
+    "distinctive.ruling.fact-check": "procedures/ruling_fact_check.tac",
+    "distinctive.ruling.copy-edit": "procedures/ruling_copy_edit.tac"
+  }
+}
