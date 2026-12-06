@@ -1,6 +1,6 @@
 # Distinctive Mark publication
 
-This repository holds only what is specific to Distinctive Mark™ (distinctive-mark.com). The newsroom application, the Amplify Gen 2 backend, the S3 projection engine and the deployment constructs come from the pinned `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package (exact pins, currently 5.167.0). Do not copy Papyrus code into this repository. Fix Papyrus in the Papyrus repository and bump the pins.
+This repository holds only what is specific to Distinctive Mark™ (distinctive-mark.com). The newsroom application, the Amplify Gen 2 backend, the S3 projection engine and the deployment constructs come from the pinned `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package (exact pins, currently 5.167.1). Do not copy Papyrus code into this repository. Fix Papyrus in the Papyrus repository and bump the pins.
 
 Procedures run on Tactus. Relevance classification for other monitors comes from Cyclotron; the TTAB monitor uses no Cyclotron.
 
@@ -49,7 +49,7 @@ Procedures run on Tactus. Relevance classification for other monitors comes from
 - Develop and verify on a local dev server: `npm run dev` (runs `papyrus-app sync`, then `next dev` on port 3001; it needs a backend's `amplify_outputs.json`, gitignored), or `npm run preview` for the public site built from sample content, served on port 8080 with no backend. For the seeded console with no AWS, run `npm run dev:preview` in a Papyrus checkout. Do not deploy to see whether something works.
 - **Merge** means merging a pull request into `develop`; that is where things are reviewed. `develop` builds nothing in Amplify.
 - **Release** means merging `develop` into `main`, which deploys. Aim for once or twice a day, batching what is ready. An extra release needs Ryan's say-so.
-- Papyrus version bumps go to this site's `develop` and ship in this site's release. A Papyrus release can add a GSI and a deploy can add only one per table, so a site cannot skip a release that adds one. The 5.85.2 to 5.167.0 bump skips them on purpose: its backend is deployed fresh after the old backend stack is deleted, so the limit does not apply.
+- Papyrus version bumps go to this site's `develop` and ship in this site's release. A Papyrus release can add a GSI and a deploy can add only one per table, so a site cannot skip a release that adds one. The 5.85.2 to 5.167.1 bump skips them on purpose: its backend is deployed fresh after the old backend stack is deleted, so the limit does not apply.
 - Say "merged to develop" or "released" precisely.
 
 ## Common tasks
