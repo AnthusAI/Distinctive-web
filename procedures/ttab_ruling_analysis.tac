@@ -1,3 +1,4 @@
+-- papyrus-procedure-kind: distinctive.ttab.ruling-analysis
 -- Distinctive Mark: TTAB ruling analysis.
 --
 -- From a Board decision on TTABVUE to a draft ruling page at the reporting stage.

@@ -1,6 +1,6 @@
 # Distinctive Mark publication
 
-This repository holds only what is specific to Distinctive Mark™ (distinctive-mark.com). The newsroom application, the Amplify Gen 2 backend, the S3 projection engine and the deployment constructs come from the pinned `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package (exact pins, currently 5.85.2). Do not copy Papyrus code into this repository. Fix Papyrus in the Papyrus repository and bump the pins.
+This repository holds only what is specific to Distinctive Mark™ (distinctive-mark.com). The newsroom application, the Amplify Gen 2 backend, the S3 projection engine and the deployment constructs come from the pinned `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package (exact pins, currently 5.167.0). Do not copy Papyrus code into this repository. Fix Papyrus in the Papyrus repository and bump the pins.
 
 Procedures run on Tactus. Relevance classification for other monitors comes from Cyclotron; the TTAB monitor uses no Cyclotron.
 
@@ -49,7 +49,7 @@ Procedures run on Tactus. Relevance classification for other monitors comes from
 - Develop and verify on a local dev server: `npm run dev` (runs `papyrus-app sync`, then `next dev` on port 3001; it needs a backend's `amplify_outputs.json`, gitignored), or `npm run preview` for the public site built from sample content, served on port 8080 with no backend. For the seeded console with no AWS, run `npm run dev:preview` in a Papyrus checkout. Do not deploy to see whether something works.
 - **Merge** means merging a pull request into `develop`; that is where things are reviewed. `develop` builds nothing in Amplify.
 - **Release** means merging `develop` into `main`, which deploys. Aim for once or twice a day, batching what is ready. An extra release needs Ryan's say-so.
-- Papyrus version bumps go to this site's `develop` and ship in this site's release. A Papyrus release can add a GSI and a deploy can add only one per table, so a site cannot skip a release that adds one.
+- Papyrus version bumps go to this site's `develop` and ship in this site's release. A Papyrus release can add a GSI and a deploy can add only one per table, so a site cannot skip a release that adds one. The 5.85.2 to 5.167.0 bump skips them on purpose: its backend is deployed fresh after the old backend stack is deleted, so the limit does not apply.
 - Say "merged to develop" or "released" precisely.
 
 ## Common tasks
@@ -105,18 +105,12 @@ The stack `amplify-app-shell-distinctive-cms` changes separately from the releas
 
 ### Register the ruling procedures
 
-Do this after changing a procedure under `procedures/` or its skill. From the repository root:
+The deploy does it. The Amplify build runs `papyrus procedures seed-required` after the backend deploys, which registers every core procedure and the site's own, listed in `papyrus-site-procedures.json`. The first line of each `.tac` file declares its kind (`-- papyrus-procedure-kind: <kind>`) and must match the kind in that file. A changed file is published as a new version on the next deploy. To preview or check drift from the repository root (needs backend credentials, as in the build):
 
 ```bash
-eval "$(aws configure export-credentials --profile papyrus-production --format env)"
-export AWS_REGION=us-east-1 PAPYRUS_BACKEND=cloud PAPYRUS_GRAPHQL_AUTH=iam
-export PAPYRUS_GRAPHQL_ENDPOINT=https://lzc75j6qdjboblirpdtsalilnq.appsync-api.us-east-1.amazonaws.com/graphql
-.venv/bin/papyrus procedures register --file procedures/ttab_ruling_analysis.tac --key distinctive.ttab.ruling-analysis
-.venv/bin/papyrus procedures register --file procedures/ruling_fact_check.tac --key distinctive.ruling.fact-check
-.venv/bin/papyrus procedures register --file procedures/ruling_copy_edit.tac --key distinctive.ruling.copy-edit
+PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam .venv/bin/papyrus procedures seed-required --dry-run
+PAPYRUS_ROOT="$PWD" PAPYRUS_GRAPHQL_AUTH=iam .venv/bin/papyrus procedures seed-required --check
 ```
-
-Add `--dry-run --json` to preview. The newsroom's published procedures are what the runner executes.
 
 To run the procedure by hand from the repository root (needs Tactus with plugin module support, AnthusAI/Tactus#115, and the Papyrus procedure tools, AnthusAI/Papyrus#456):
 

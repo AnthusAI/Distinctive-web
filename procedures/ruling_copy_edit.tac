@@ -1,3 +1,4 @@
+-- papyrus-procedure-kind: distinctive.ruling.copy-edit
 -- Distinctive Mark: ruling copy edit stage bot.
 --
 -- Runs when a ruling story enters the copywriting stage. Follows the ruling-copy-edit skill
