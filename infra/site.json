@@ -26,7 +26,10 @@
       "PAPYRUS_ENABLE_SLACK": "false",
       "PAPYRUS_ENABLE_INBOUND_EMAIL": "false",
       "PAPYRUS_ENABLE_STORAGE_BACKUPS": "false",
-      "PAPYRUS_OAUTH_REDIRECT_URLS": "http://localhost:3001/,https://distinctive-mark.com/"
+      "PAPYRUS_OAUTH_REDIRECT_URLS": "http://localhost:3001/,https://distinctive-mark.com/",
+      "PAPYRUS_SITE_ID": "distinctive",
+      "PAPYRUS_TENANT_ID": "distinctive",
+      "PAPYRUS_SINGLE_PUBLICATION_BACKEND": "true"
     },
     "siteOrigin": "https://distinctive-mark.com",
     "cliRemoteLogin": true,
