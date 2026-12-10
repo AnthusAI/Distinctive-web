@@ -3,7 +3,7 @@
   "title": "Stage 2: upgrade to Papyrus 5.86.0 and verify the mediumFeedKey index",
   "description": "What: bump the four pins to 5.86.0 together (package.json, infra/package.json, infra/site.json papyrusVersion, requirements-publication.txt), refresh both lock files, open a pull request into main. Deploy alone: nothing else ships in this merge. Wait for the mediumFeedKey index to be ACTIVE on the Reference table, then run the verification list on the epic and (for the feed keys) any backfill the Papyrus 5.86.0 release notes require. Papyrus's own upgrade-planner story (PPY-d2cab9) may automate this later.\nAcceptance:\nScenario: The stage deploys alone and the index becomes active\n  Given Distinctive is on the previous stage\n  When the pin pull request for 5.86.0 is merged\n  Then the deploy is green and the mediumFeedKey index is ACTIVE\nScenario: The public site is unchanged\n  Given the sitemap and sample pages from the previous stage\n  Then they match after the deploy",
   "type": "story",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "assignee": null,
   "creator": null,
@@ -12,10 +12,18 @@
     "standard-frontend-plan"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "caece924-93c0-4bd8-9ad1-207c243ad5f1",
+      "author": "home",
+      "text": "Superseded 2026-12-10: the staged index-by-index path was replaced by the fresh-backend bump (5.85.2, then 5.167.1 and 5.170.0 on a new backend) and the site is now on Papyrus 6.1.2 (PR 58, redirects.exact dropped).",
+      "created_at": "2026-12-10T12:15:58.847032Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-11-07T21:45:08.211419Z",
-  "updated_at": "2026-11-07T21:45:08.211442Z",
-  "closed_at": null,
+  "updated_at": "2026-12-10T12:15:58.851209Z",
+  "closed_at": "2026-12-10T12:15:58.851188Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "8328c0a4-6c9c-45c3-b50b-96cbd5f1b5ff",
+  "issue_id": "dist-f7d4264a-eb41-4110-9dfa-f471945a866a",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T12:16:09.215Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Commentary index: prominence rows in place of ds-commentary-grid",
+    "description": "commentary_index_body: page.prominent(entries, block listing), page 1 only. Gherkin scenarios as for the epic.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+    "labels": [],
+    "agent": {
+      "platform": "claude_code",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Code"
+    }
+  }
+}

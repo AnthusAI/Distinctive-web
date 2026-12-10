@@ -3,7 +3,7 @@
   "title": "Stage 4 and 5: 5.89.0 (new table) and 5.92.0 (current stable, Item index)",
   "description": "What: two further single-index deploys, 5.89.0 then 5.92.0 (v5.92.0 adds the Item parentLineageId index; confirm the newest stable tag at the time). Same verification as the earlier stages; also check any Papyrus 5.9x release-note requirement for the app-shell stack (infra/site.json, `papyrus-infra synth`, reviewed change set) before merging.\nAcceptance:\nScenario: Distinctive reaches the current stable release\n  Given the earlier stages passed\n  When 5.89.0 and then 5.92.0 are each deployed alone\n  Then the final pin equals the newest stable Papyrus tag and verification passes at both",
   "type": "story",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "assignee": null,
   "creator": null,
@@ -12,10 +12,18 @@
     "standard-frontend-plan"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "b451b194-bfbd-4c1c-aa17-614fe6e67aab",
+      "author": "home",
+      "text": "Superseded 2026-12-10: the staged index-by-index path was replaced by the fresh-backend bump (5.85.2, then 5.167.1 and 5.170.0 on a new backend) and the site is now on Papyrus 6.1.2 (PR 58, redirects.exact dropped).",
+      "created_at": "2026-12-10T12:15:58.877465Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-11-07T21:45:08.239950Z",
-  "updated_at": "2026-11-07T21:45:08.239970Z",
-  "closed_at": null,
+  "updated_at": "2026-12-10T12:15:58.882006Z",
+  "closed_at": "2026-12-10T12:15:58.881980Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}
