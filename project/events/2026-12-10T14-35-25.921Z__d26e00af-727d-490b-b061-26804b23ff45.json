@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "event_id": "d26e00af-727d-490b-b061-26804b23ff45",
+  "issue_id": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+  "event_type": "comment_added",
+  "occurred_at": "2026-12-10T14:35:25.921Z",
+  "actor_id": "home",
+  "payload": {
+    "comment_id": "0720f9a3-c154-4637-8b04-011a14c72ae1",
+    "comment_author": "home",
+    "agent": {
+      "platform": "claude_code",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Code"
+    }
+  }
+}
