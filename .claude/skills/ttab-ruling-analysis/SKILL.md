@@ -40,7 +40,7 @@ The analysis creates the draft story at the reporting stage and stops. Later sta
 
 A ruling page is YAML front matter (no `---` lines when saved through the tools) plus a Markus body. Fill these fields:
 
-- `date`: decision date, `YYYY-MM-DD` in quotes.
+- `decisionDate`: the Board's decision date, `YYYY-MM-DD` in quotes. Do not set `date`: it is the publish date, which Papyrus fills in and counts a Story's display window from.
 - `caption`: `In re [Applicant]` or `[Opposer] v. [Applicant]`, as the Board writes it.
 - `title`: the headline. For a precedential decision it states the rule; otherwise the lesson.
 - `precedent`: precedential decisions only, the rule in one or two sentences without party names.

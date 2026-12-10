@@ -1,5 +1,6 @@
 ---
-date: '2026-10-14'
+decisionDate: '2026-10-14'
+publishedAt: '2026-10-20'
 caption: '[Opposer B] v. [Applicant B]'
 proceeding: Opposition
 proceedingNumber: No. [00000000]

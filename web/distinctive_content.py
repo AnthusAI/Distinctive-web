@@ -304,6 +304,9 @@ def commentary_from_summary(summary) -> Commentary:
 def ruling_from_summary(summary) -> Ruling:
     front_matter = summary.front_matter
     entry_fields = shared_entry_fields(summary)
+    # The decision date is information (the week a ruling is grouped in, the date on its card). The Story's own date is when we published it, which is what
+    # Papyrus counts a display window from (``decisionDate``; older rulings still carry the decision in ``date``).
+    entry_fields["date"] = parse_calendar_date(front_matter.get("decisionDate")) or entry_fields["date"]
     caption = read_text(front_matter, "caption")
     if caption and not read_text(front_matter, "title"):
         entry_fields["title"] = caption

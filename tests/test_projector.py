@@ -407,6 +407,10 @@ class StarRatedRulingsTests(unittest.TestCase):
       Given no Story is rated, or only four-star Stories are
       Then the home page has no lead story, and a front-matter "lead" flag changes nothing
 
+    Scenario: The display window counts from the publish date
+      Given a ruling decided 22 days ago and published 5 days ago, rated five stars
+      Then it is inside its 21-day window, and its card still shows the decision date
+
     Scenario: A five-star ruling in its display window leads
       Given a ruling rated five stars and one rated four stars, both inside their windows
       Then the Rulings page shows the five-star ruling as the hero and the four-star ruling as a card
@@ -417,7 +421,7 @@ class StarRatedRulingsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rated = build_local_site.render_site(
-            SAMPLE_CONTENT, {"rulings/in-re-applicant-e": 5, "rulings/opposer-b-v-applicant-b": 4}, today=dt.date(2026, 10, 20)
+            SAMPLE_CONTENT, {"rulings/in-re-applicant-e": 5, "rulings/opposer-b-v-applicant-b": 4}, today=dt.date(2026, 10, 24)
         )
         cls.tracker = cls.rated["rulings/index.html"].decode("utf-8")
         cls.home = cls.rated["index.html"].decode("utf-8")
@@ -426,6 +430,12 @@ class StarRatedRulingsTests(unittest.TestCase):
         hero = self.tracker.split('class="ds-notable-hero"', 1)[1].split("</article>", 1)[0]
         self.assertIn('href="/rulings/in-re-applicant-e/"', hero)
         self.assertIn('href="/rulings/opposer-b-v-applicant-b/"', self.tracker.split('class="ds-notable-card"', 1)[1].split("</article>", 1)[0])
+
+    def test_the_display_window_counts_from_the_publish_date_not_the_decision_date(self):
+        # The five-star ruling was decided 22 days before the projection day (outside a 21-day window) but published 5 days before it.
+        hero = self.tracker.split('class="ds-notable-hero"', 1)[1].split("</article>", 1)[0]
+        self.assertIn('href="/rulings/in-re-applicant-e/"', hero)
+        self.assertIn("Oct 2, 2026", hero)
 
     def test_no_rating_is_printed(self):
         for page in (self.tracker, self.home):

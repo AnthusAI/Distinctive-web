@@ -55,7 +55,7 @@ def projected_item_from_file(content_directory: Path, path: Path) -> ProjectedIt
         page_title=stored["pageTitle"],
         front_matter=dict(stored["frontMatter"]),
         aliases=tuple(stored["frontMatter"].get("aliases") or ()),
-        published_at=str(stored["frontMatter"].get("date") or "") or None,
+        published_at=str(stored["frontMatter"].get("publishedAt") or stored["frontMatter"].get("date") or "") or None,
     )
     return ProjectedItem(summary=summary, source_text=source_text)
 

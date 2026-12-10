@@ -1,5 +1,6 @@
 ---
-date: '2026-10-02'
+decisionDate: '2026-10-02'
+publishedAt: '2026-10-19'
 caption: In re [Applicant E]
 proceeding: Ex parte appeal
 proceedingNumber: Serial No. [00000000]

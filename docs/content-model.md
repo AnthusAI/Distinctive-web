@@ -35,7 +35,7 @@ Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight wee
 | `precedential` | `true` or `false` |
 | `precedent` | For a precedential decision: the rule it sets, stated generally in one or two sentences without party names. When present it leads the ruling page, the tracker row (whose headline is then the `title`, which should state the rule) and the front-page cards |
 | `tier` | Optional override of how the tracker shows the ruling: `precedential`, `analysis`, `brief` or `line`. By default precedential decisions are `precedential` and the rest `brief` (shows the `dek` as a paragraph); `analysis` and `line` (one compact line) are chosen only by this override |
-| `date` | Decision date |
+| `decisionDate` | The Board's decision date, shown on the ruling and used for its week. Leave `date` out: it is the publish date, and Papyrus counts the star display window from it (rulings published before this change still carry the decision in `date`, which is read when `decisionDate` is absent) |
 | `panel` | Judges and author of the opinion |
 | `opinionUrl` | Link to the opinion on TTABVUE |
 | `whyNotable` | List of reasons, shown on the tracker's lead card |
