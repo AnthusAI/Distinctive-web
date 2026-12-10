@@ -62,7 +62,13 @@
     "types": [
       "article",
       "newsletter_issue"
-    ]
+    ],
+    "prominence": {
+      "dwellDays": {
+        "5": 90,
+        "4": 45
+      }
+    }
   },
   "pages": [
     {
