@@ -114,7 +114,6 @@ class PublishedEntry:
     author: str
     read_minutes: int | None
     tags: tuple[str, ...]
-    is_lead: bool
     owner_takeaway: str
     guide_slug: str
 
@@ -293,7 +292,6 @@ def shared_entry_fields(summary) -> dict:
         "author": read_text(front_matter, "author"),
         "read_minutes": read_positive_integer(front_matter, "readMinutes"),
         "tags": read_text_list(front_matter, "tags"),
-        "is_lead": read_boolean(front_matter, "lead"),
         "owner_takeaway": read_text(front_matter, "ownerTakeaway"),
         "guide_slug": read_text(front_matter, "guide"),
     }
@@ -432,16 +430,9 @@ class SiteContent:
         return {page.slug for page in self.standing_pages}
 
     def lead_story(self, featured_item_id: str = "") -> Commentary | Ruling | None:
-        """The home page's lead: the Story the editors' stars put in the lead slot (``featured_item_id``), else a Story flagged ``lead``, else the newest commentary."""
+        """The home page's lead: the Story the editors' stars put in the lead slot (``featured_item_id``), and nothing when no five-star Story is inside its window."""
         featured = self.entry_for_item(featured_item_id) if featured_item_id else None
-        if isinstance(featured, (Commentary, Ruling)):
-            return featured
-        flagged = [entry for entry in [*self.rulings, *self.commentary] if entry.is_lead]
-        if flagged:
-            return max(flagged, key=lambda entry: entry.sort_key)
-        if self.commentary:
-            return self.commentary[0]
-        return self.rulings[0] if self.rulings else None
+        return featured if isinstance(featured, (Commentary, Ruling)) else None
 
     def entry_for_item(self, item_id: str) -> Commentary | Ruling | Guide | StandingPage | None:
         for entry in [*self.commentary, *self.rulings, *self.guides, *self.standing_pages]:

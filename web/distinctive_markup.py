@@ -602,7 +602,7 @@ def home_page_body(settings: SiteSettings, content: SiteContent, lead_item_id: s
     lead = content.lead_story(lead_item_id)
     board_rulings = [ruling for ruling in content.rulings if ruling is not lead][:4]
     commentary = [entry for entry in content.commentary if entry is not lead][:3]
-    lead_html = lead_story(settings, lead) if lead else empty_state("The first stories are on their way.")
+    lead_html = lead_story(settings, lead) if lead else ""
     board_html = "".join(board_ruling_card(ruling) for ruling in board_rulings) or empty_state("No rulings published yet.")
     wire_items = content.wire_items[:4]
     wire_section = ""

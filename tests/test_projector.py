@@ -70,10 +70,9 @@ class RenderedSampleSiteTests(unittest.TestCase):
         self.assertFalse(any(key.startswith("wire/") and key not in ("wire/index.html", "wire/index.md") for key in self.files))
         self.assertIn("https://www.wipo.int/madrid/en/", self.page("wire/index.html"))
 
-    def test_front_page_leads_with_the_flagged_ruling(self):
+    def test_an_unrated_front_page_has_no_lead_story(self):
         home = self.page("index.html")
-        lead_start = home.index('class="ds-lead-story"')
-        self.assertIn("Third‑party registrations alone do not prove a crowded field", home[lead_start : lead_start + 1500])
+        self.assertNotIn('class="ds-lead-story"', home)
         self.assertIn("From the Board", home)
         self.assertIn("The Docket, <span>weekly.</span>", home)
 
@@ -263,8 +262,6 @@ class RulingTierTests(unittest.TestCase):
         self.assertTrue(row.startswith("Third‑party registrations alone do not prove a crowded field</a>"))
         self.assertIn("In re [Applicant E]", row)
         self.assertIn(precedent, row)
-        home = self.files["index.html"].decode("utf-8")
-        self.assertIn('class="ds-precedent ds-precedent--card"', home)
 
     def test_rulings_without_a_precedent_keep_the_caption_and_summary(self):
         row = self.tracker_row("in-re-applicant-a")
@@ -282,7 +279,7 @@ class RulingTierTests(unittest.TestCase):
 
     def test_line_rows_show_the_short_outcome(self):
         from distinctive_content import Ruling
-        sample = Ruling(item_id="x", slug="x", title="x", dek="", date=None, author="", read_minutes=None, tags=(), is_lead=False,
+        sample = Ruling(item_id="x", slug="x", title="x", dek="", date=None, author="", read_minutes=None, tags=(),
                         owner_takeaway="", guide_slug="", outcome="Refusal affirmed (classes 35 and 41); other grounds not reached")
         self.assertEqual(sample.short_outcome, "Refusal affirmed")
 
@@ -406,6 +403,10 @@ class StarRatedRulingsTests(unittest.TestCase):
       Given no ruling is rated
       Then the TTAB Rulings page has no notable block and prints no rating
 
+    Scenario: With no five-star Story inside its window the home lead slot stays empty
+      Given no Story is rated, or only four-star Stories are
+      Then the home page has no lead story, and a front-matter "lead" flag changes nothing
+
     Scenario: A five-star ruling in its display window leads
       Given a ruling rated five stars and one rated four stars, both inside their windows
       Then the Rulings page shows the five-star ruling as the hero and the four-star ruling as a card
@@ -416,14 +417,14 @@ class StarRatedRulingsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rated = build_local_site.render_site(
-            SAMPLE_CONTENT, {"rulings/in-re-applicant-c": 5, "rulings/opposer-b-v-applicant-b": 4}, today=dt.date(2026, 10, 20)
+            SAMPLE_CONTENT, {"rulings/in-re-applicant-e": 5, "rulings/opposer-b-v-applicant-b": 4}, today=dt.date(2026, 10, 20)
         )
         cls.tracker = cls.rated["rulings/index.html"].decode("utf-8")
         cls.home = cls.rated["index.html"].decode("utf-8")
 
     def test_a_five_star_ruling_is_the_hero_and_a_four_star_ruling_a_notable_card(self):
         hero = self.tracker.split('class="ds-notable-hero"', 1)[1].split("</article>", 1)[0]
-        self.assertIn('href="/rulings/in-re-applicant-c/"', hero)
+        self.assertIn('href="/rulings/in-re-applicant-e/"', hero)
         self.assertIn('href="/rulings/opposer-b-v-applicant-b/"', self.tracker.split('class="ds-notable-card"', 1)[1].split("</article>", 1)[0])
 
     def test_no_rating_is_printed(self):
@@ -434,4 +435,5 @@ class StarRatedRulingsTests(unittest.TestCase):
 
     def test_a_five_star_ruling_leads_the_home_page(self):
         lead = self.home.split('class="ds-lead-story"', 1)[1].split("</article>", 1)[0]
-        self.assertIn('href="/rulings/in-re-applicant-c/"', lead)
+        self.assertIn('href="/rulings/in-re-applicant-e/"', lead)
+        self.assertIn('class="ds-precedent ds-precedent--card"', lead)

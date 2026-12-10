@@ -10,7 +10,6 @@ issueLabel: §2(d) likelihood of confusion; DuPont factor 6 (number and nature o
 outcome: Refusal affirmed
 ownerTakeaway: "[Two or three plain-language sentences on what this decision means for someone choosing or filing a mark.]"
 guide: searching-before-you-file
-lead: true
 summary: Third‑party registrations offered without evidence of use did not show the cited mark was weak or entitled to a narrow scope of protection.
 title: Third‑party registrations alone do not prove a crowded field
 dek: The applicant arrived with a stack of similar registrations and argued the cited mark was weak. The Board affirmed the refusal anyway. Why registrations alone rarely prove a crowded field — and what evidence of actual use does.

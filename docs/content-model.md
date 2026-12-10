@@ -15,7 +15,6 @@ Page: `/commentary/<slug>/`.
 | `date` | Publication date (falls back to the publish time) |
 | `readMinutes` | Reading time |
 | `tags` | Topics; drive "Filed under" and "More on …" |
-| `lead` | `true` to lead the front page |
 | `ownerTakeaway` | Plain-language takeaway for brand owners, shown in a box above the body |
 | `guide` | Slug of the Before You File guide the takeaway links to |
 
@@ -41,7 +40,7 @@ Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight wee
 | `opinionUrl` | Link to the opinion on TTABVUE |
 | `whyNotable` | List of reasons, shown on the tracker's lead card |
 | `marks` | `applicant` and `cited`, each with `mark`, `number`, `goods` and optional `label` |
-| `author`, `readMinutes`, `tags`, `lead`, `ownerTakeaway`, `guide` | As for commentary |
+| `author`, `readMinutes`, `tags`, `ownerTakeaway`, `guide` | As for commentary |
 
 The newsletter signup box is placed before the body's second `##` section.
 
