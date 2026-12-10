@@ -162,16 +162,6 @@ class DependencyRuleTests(unittest.TestCase):
         self.assertTrue(self.projector.owns_page_key("feed.xml"))
         self.assertFalse(self.projector.owns_page_key("css/site-theme.css"))
 
-    def test_aliases_redirect_to_the_item_page(self):
-        aliased_site = SiteIndex(
-            items=tuple(
-                dataclasses.replace(summary, aliases=("/old-ruling-address/",)) if summary.item_id == "rulings/in-re-applicant-a" else summary
-                for summary in self.site.items
-            ),
-            load_item=self.site.load_item,
-        )
-        self.assertEqual(self.projector.redirects(aliased_site)["/old-ruling-address/"], "/rulings/in-re-applicant-a/")
-
 
 class GuideTests(unittest.TestCase):
     @classmethod

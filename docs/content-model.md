@@ -79,4 +79,4 @@ Page: `/<slug>/`. `title` plus a Markus body. About, Editorial policy, Sponsorsh
 
 ## Aliases
 
-Any item's `aliases` become 301 redirects to its page.
+Papyrus keeps no redirect store (6.0), so `aliases` no longer redirect anywhere. An item is reached at its own address only.

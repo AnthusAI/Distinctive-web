@@ -112,11 +112,6 @@
     "icon": "/assets/icon.svg",
     "appleTouch": "/assets/apple-touch-icon.png"
   },
-  "redirects": {
-    "exact": {
-      "/favicon.ico": "/assets/favicon.ico"
-    }
-  },
   "components": {
     "breadcrumbs": false
   },
