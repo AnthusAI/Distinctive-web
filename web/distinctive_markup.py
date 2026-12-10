@@ -12,7 +12,6 @@ import json
 from dataclasses import dataclass
 
 from distinctive_content import (
-    MAXIMUM_NOTABILITY,
     Commentary,
     Guide,
     Ruling,
@@ -434,14 +433,6 @@ def confirmation_toast() -> str:
     )
 
 
-def notability_meter(notability: int, size: str) -> str:
-    segments = "".join(
-        f'<span class="ds-meter__segment{" ds-meter__segment--filled" if position <= notability else ""}"></span>'
-        for position in range(1, MAXIMUM_NOTABILITY + 1)
-    )
-    return f'<div class="ds-meter ds-meter--{size}" role="img" aria-label="Notability {notability} of {MAXIMUM_NOTABILITY}">{segments}</div>'
-
-
 def outcome_badge(outcome: str) -> str:
     return f'<span class="ds-outcome-badge">{escaped(outcome)}</span>' if outcome else ""
 
@@ -607,11 +598,11 @@ def empty_state(message: str) -> str:
     return f'<p class="ds-empty-state">{escaped(message)}</p>'
 
 
-def home_page_body(settings: SiteSettings, content: SiteContent) -> str:
-    lead = content.lead_story()
+def home_page_body(settings: SiteSettings, content: SiteContent, lead_item_id: str = "") -> str:
+    lead = content.lead_story(lead_item_id)
     board_rulings = [ruling for ruling in content.rulings if ruling is not lead][:4]
     commentary = [entry for entry in content.commentary if entry is not lead][:3]
-    lead_html = lead_story(settings, lead) if lead else empty_state("The first stories are on their way.")
+    lead_html = lead_story(settings, lead) if lead else ""
     board_html = "".join(board_ruling_card(ruling) for ruling in board_rulings) or empty_state("No rulings published yet.")
     wire_items = content.wire_items[:4]
     wire_section = ""
@@ -672,8 +663,7 @@ def notable_ruling_hero(ruling: Ruling) -> str:
     return (
         '<article class="ds-notable-hero">'
         '<div class="ds-notable-hero__main">'
-        f'<div class="ds-notable-hero__meta">{notability_meter(ruling.notability, "large")}'
-        '<span class="ds-notable-hero__rating">Highly notable</span>'
+        f'<div class="ds-notable-hero__meta">'
         f'<span class="ds-mono-meta">{escaped(meta)}</span></div>'
         f'<h3 class="ds-notable-hero__headline"><a href="{ruling.href}">{escaped(ruling.headline)}</a></h3>'
         f'<span class="ds-case-line">{escaped(case_line)}</span>'
@@ -694,7 +684,7 @@ def notable_ruling_card(ruling: Ruling) -> str:
     dek = ruling.dek or ruling.one_line_summary
     return (
         '<article class="ds-notable-card">'
-        f'<div class="ds-notable-card__meta">{notability_meter(ruling.notability, "medium")}<span class="ds-mono-meta ds-mono-meta--small">{escaped(meta)}</span></div>'
+        f'<div class="ds-notable-card__meta"><span class="ds-mono-meta ds-mono-meta--small">{escaped(meta)}</span></div>'
         f'<h3 class="ds-notable-card__headline"><a href="{ruling.href}">{escaped(ruling.headline)}</a></h3>'
         f'<span class="ds-case-line ds-case-line--small">{escaped(case_line)}</span>'
         f'<p class="ds-notable-card__dek">{escaped(dek)}</p>'
@@ -722,10 +712,9 @@ LATEST_WEEK_COUNT = 8
 
 def ruling_row(ruling: Ruling) -> str:
     tier = ruling.tier
-    link_label = "Read the analysis" if tier == "precedential" and ruling.is_notable else TIER_LINK_LABELS[tier]
+    link_label = TIER_LINK_LABELS[tier]
     attributes = (
         f'class="ds-ruling-row ds-ruling-row--{tier}" data-ds-row="ruling" data-ds-tier="{tier}" data-ds-issue="{escaped(ruling.issue)}" '
-        f'data-ds-notable="{"true" if ruling.is_notable or tier == "precedential" else "false"}" '
         f'data-ds-precedential="{"true" if ruling.is_precedential else "false"}" data-ds-month="{ruling.archive_month}"'
     )
     date_html = f'<time datetime="{ruling.date.isoformat() if ruling.date else ""}">{escaped(format_short_date(ruling.date))}</time>'
@@ -750,7 +739,7 @@ def ruling_row(ruling: Ruling) -> str:
     brief_html = f'<p class="ds-ruling-row__brief">{escaped(ruling.dek)}</p>' if tier == "brief" and ruling.dek else ""
     return (
         f"<li {attributes}>"
-        f'<div class="ds-ruling-row__date">{date_html}{notability_meter(ruling.notability, "small")}</div>'
+        f'<div class="ds-ruling-row__date">{date_html}</div>'
         '<div class="ds-ruling-row__body">'
         f'<div class="ds-ruling-row__marks">{tier_mark}</div>'
         f'<h3 class="ds-ruling-row__caption"><a href="{ruling.href}">{escaped(row_title)}</a></h3>'
@@ -804,7 +793,6 @@ def ruling_stats_strip(content: SiteContent) -> str:
     stats = [
         (str(len(this_year)), f"decisions tracked in {year}"),
         (str(sum(1 for ruling in this_year if ruling.is_precedential)), "precedential"),
-        (str(sum(1 for ruling in this_year if ruling.tier in ("precedential", "analysis"))), "with full analysis"),
     ]
     cells = "".join(f'<div class="ds-stat"><span class="ds-stat__value">{escaped(value)}</span><span class="ds-stat__label">{escaped(label)}</span></div>' for value, label in stats)
     return f'<div class="ds-stats-strip" role="group" aria-label="Decisions tracked">{cells}</div>'
@@ -817,9 +805,9 @@ def ruling_filters(settings: SiteSettings, rulings: list[Ruling]) -> str:
     issues += sorted(present_issues - set(configured_issues))
     issue_filter = filter_buttons("Filter by issue", "issue", [("all", "All"), *((issue, issue) for issue in issues)], "Issue")
     notability_filter = filter_buttons(
-        "Filter by notability",
+        "Filter by precedential status",
         "notability",
-        [("all", "All decisions"), ("precedential", "Precedential"), ("notable", "Precedential and analyzed")],
+        [("all", "All decisions"), ("precedential", "Precedential")],
         "Show",
         accent_selected=True,
     )
@@ -853,12 +841,8 @@ def ruling_list_section(settings: SiteSettings, content: SiteContent, rulings: l
     )
 
 
-def rulings_page_body(settings: SiteSettings, content: SiteContent) -> str:
-    featured = sorted(
-        [ruling for ruling in content.rulings if ruling.tier in ("precedential", "analysis") and ruling.is_notable],
-        key=lambda ruling: (ruling.notability, ruling.sort_key),
-        reverse=True,
-    )[:3]
+def rulings_page_body(settings: SiteSettings, content: SiteContent, featured: list[Ruling]) -> str:
+    """``featured`` are the rulings the editors' stars put in a lead or feature slot (``page.prominent``), in reading order; none when nothing is rated up."""
     notable_section = ""
     if featured:
         secondary = "".join(notable_ruling_card(ruling) for ruling in featured[1:])
@@ -881,7 +865,7 @@ def rulings_page_body(settings: SiteSettings, content: SiteContent) -> str:
     )
     return (
         '<main class="ds-container ds-page-main">'
-        f'{page_title_band("TTAB Rulings", "Trademark Trial and Appeal Board decisions, week by week. Precedential decisions come first; the notable ones get full analysis, and every decision gets a summary.")}'
+        f'{page_title_band("TTAB Rulings", "Trademark Trial and Appeal Board decisions, week by week. Precedential decisions come first, the ones our editors rate highest are featured above the list, and every decision gets a summary.")}'
         f"{ruling_stats_strip(content)}"
         f"{notable_section}"
         f"{alert_signup}"
@@ -1039,7 +1023,7 @@ def guide_page_body(settings: SiteSettings, content: SiteContent, guide: Guide, 
 
 def subscribe_page_body(settings: SiteSettings, content: SiteContent) -> str:
     newsletter = settings.newsletter
-    preview_ruling = content.notable_rulings[0] if content.notable_rulings else None
+    preview_ruling = next((ruling for ruling in content.rulings if ruling.is_precedential), None)
     preview_rulings = content.rulings[:3]
     preview_lines = "".join(
         f"<span>{escaped(ruling.caption)} — {escaped(ruling.issue)}, {escaped(ruling.outcome.split(' ')[-1].lower() if ruling.outcome else '')}</span>"
@@ -1048,7 +1032,7 @@ def subscribe_page_body(settings: SiteSettings, content: SiteContent) -> str:
     preview_notable = ""
     if preview_ruling:
         preview_notable = (
-            '<span class="ds-preview-card__eyebrow ds-preview-card__eyebrow--accent">Latest notable ruling</span>'
+            '<span class="ds-preview-card__eyebrow ds-preview-card__eyebrow--accent">Latest precedential ruling</span>'
             f'<span class="ds-preview-card__headline">{escaped(preview_ruling.headline)}</span>'
             f'<span class="ds-preview-card__dek">{escaped(preview_ruling.one_line_summary or preview_ruling.dek)}</span>'
             '<div class="ds-preview-card__rule"></div>'

@@ -7,7 +7,6 @@ precedential: false
 issue: §2(e)(1)
 issueLabel: Mere descriptiveness, §2(e)(1)
 outcome: Refusal affirmed
-notability: 1
 summary: A laudatory term describing the quality of the goods is merely descriptive.
 title: In re [Applicant I]
 ---

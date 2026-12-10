@@ -22,7 +22,9 @@ The analysis creates the draft story at the reporting stage and stops. Later sta
 
 3. **Read the whole opinion first.** Get the PDF from TTABVUE and read every page before writing. Note the slip-opinion page of every fact you may use. Work from the opinion only: no secondary reporting, and no fact, number, name or quotation that is not in it.
 
-4. **Classify.** Record, exactly as the Board states them: caption, proceeding and number, issue and its long form, outcome, precedential status, panel and author, decision date, the marks at issue (mark, serial or registration number, goods or services and class). Then rate notability from 1 to 5 by the section's scale, and flag the cross-border focus (foreign-domiciled party, Madrid designation, §44 filing).
+4. **Classify.** Record, exactly as the Board states them: caption, proceeding and number, issue and its long form, outcome, precedential status, panel and author, decision date, the marks at issue (mark, serial or registration number, goods or services and class). Then flag the cross-border focus (foreign-domiciled party, Madrid designation, §44 filing).
+
+   Once the draft is saved, suggest stars for it with `papyrus stories suggest-rating <story> --stars N` and keep a one-line reason for the report: 3 by default, 4 for a clearly strong, distinctive analysis (a precedential decision that changes practice), 5 only rarely. Never use `set-rating`: a person confirms the suggestion, and the editors' stars (not a field in the front matter) decide what the site features.
 
 5. **Find the general meaning before writing.**
    - Precedential: write the `precedent` field first. It is the rule the decision sets, in one or two sentences, without party names, general enough to cite as a proposition, with its key limit. Then write a `title` that states that rule.
@@ -38,7 +40,7 @@ The analysis creates the draft story at the reporting stage and stops. Later sta
 
 A ruling page is YAML front matter (no `---` lines when saved through the tools) plus a Markus body. Fill these fields:
 
-- `date`: decision date, `YYYY-MM-DD` in quotes.
+- `decisionDate`: the Board's decision date, `YYYY-MM-DD` in quotes. Do not set `date`: it is the publish date, which Papyrus fills in and counts a Story's display window from.
 - `caption`: `In re [Applicant]` or `[Opposer] v. [Applicant]`, as the Board writes it.
 - `title`: the headline. For a precedential decision it states the rule; otherwise the lesson.
 - `precedent`: precedential decisions only, the rule in one or two sentences without party names.
@@ -48,7 +50,6 @@ A ruling page is YAML front matter (no `---` lines when saved through the tools)
 - `issue` (short, for filters, for example `§2(d)`) and `issueLabel` (the long form).
 - `outcome`: as the Board states it, for example `Refusal affirmed`.
 - `precedential`: `true` or `false`.
-- `notability`: 1 to 5.
 - `panel`: the judges and the author, for example `Wellington, Allard and Lavache · Opinion by Wellington`.
 - `opinionUrl`: the opinion on TTABVUE.
 - `whyNotable`: a list of short reasons, each with a pin cite.
@@ -59,7 +60,7 @@ A ruling page is YAML front matter (no `---` lines when saved through the tools)
 
 ## Report
 
-End with: the title, the precedent statement or pattern, the notability and why, the story and version ids, and every point in the opinion you were unsure how to state (the fact checker reads this list).
+End with: the title, the precedent statement or pattern, the stars you suggested and why, the story and version ids, and every point in the opinion you were unsure how to state (the fact checker reads this list).
 
 ## Never
 

@@ -33,7 +33,8 @@ its address from the caption with papyrus_set_story_slug before you save the dra
         version_id = field.string{required = true},
         title = field.string{required = true},
         precedent_or_pattern = field.string{required = true},
-        notability = field.number{required = true},
+        suggested_stars = field.number{required = true},
+        stars_reason = field.string{required = true},
         uncertain_points = field.array{required = true}
     }
 }
@@ -74,7 +75,8 @@ Procedure {
         version_id = field.string{required = true},
         title = field.string{required = true},
         precedent_or_pattern = field.string{required = true},
-        notability = field.number{required = true},
+        suggested_stars = field.number{required = true},
+        stars_reason = field.string{required = true},
         uncertain_points = field.array{required = true},
         next_step = field.string{required = true}
     },
@@ -90,7 +92,7 @@ Register the opinion as a reference in corpus: %s
 
 Follow the skill. Create the story in the rulings section at stage reporting (pass stage "reporting" explicitly to papyrus_create_story) if none is given, save the draft version, then call done.
 Return the story lineage, the saved version id, the title, the precedent statement (or the pattern, for a
-non-precedential decision), the notability rating and every point you were unsure how to state.
+non-precedential decision), the stars you suggested with your one-line reason, and every point you were unsure how to state.
 ]], input.proceeding, input.opinion_url, input.story ~= "" and input.story or "none", input.author_label, input.corpus))
 
         return {
@@ -98,7 +100,8 @@ non-precedential decision), the notability rating and every point you were unsur
             version_id = draft.output.version_id,
             title = draft.output.title,
             precedent_or_pattern = draft.output.precedent_or_pattern,
-            notability = draft.output.notability,
+            suggested_stars = draft.output.suggested_stars,
+            stars_reason = draft.output.stars_reason,
             uncertain_points = draft.output.uncertain_points,
             next_step = "The fact-check and copy-edit bots follow, and an editor publishes."
         }

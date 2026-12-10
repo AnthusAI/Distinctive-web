@@ -7,7 +7,6 @@ precedential: false
 issue: Abandonment
 issueLabel: Abandonment through nonuse
 outcome: Petition granted
-notability: 3
 summary: Three years of nonuse established a prima facie case, and the registrant offered no evidence of intent to resume use.
 title: '[Petitioner L] v. [Registrant L]'
 ---

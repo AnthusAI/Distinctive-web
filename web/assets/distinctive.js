@@ -82,7 +82,6 @@
         var matchesIssue = chosenIssue === "all" || row.getAttribute("data-ds-issue") === chosenIssue;
         var matchesNotability =
           chosenNotability === "all" ||
-          (chosenNotability === "notable" && row.getAttribute("data-ds-notable") === "true") ||
           (chosenNotability === "precedential" && row.getAttribute("data-ds-precedential") === "true");
         row.hidden = !(matchesIssue && matchesNotability);
         if (!row.hidden) visibleRulingCount += 1;
