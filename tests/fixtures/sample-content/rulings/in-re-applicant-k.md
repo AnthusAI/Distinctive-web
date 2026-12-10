@@ -7,7 +7,6 @@ precedential: false
 issue: Failure to function
 issueLabel: Ornamental refusal / failure to function
 outcome: Refusal affirmed
-notability: 2
 summary: Large, centered display on apparel was ornamental, and the record showed no secondary source.
 title: In re [Applicant K]
 ---

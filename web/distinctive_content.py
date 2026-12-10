@@ -3,7 +3,7 @@
 Editors write each item in the Papyrus newsroom. The item's section decides what it is:
 
 * ``commentary``: an article with a page of its own.
-* ``rulings``: one TTAB decision. Every ruling has a page; notable ones carry full analysis.
+* ``rulings``: one TTAB decision. Every ruling has a page.
 * ``wire``: outside news. It links to the source and has no page here.
 * ``guides``: an evergreen Before You File guide for brand owners, grouped into series.
 * no section, type ``page``: a standing page such as About or Editorial policy.
@@ -23,9 +23,6 @@ RULINGS_SECTION = "rulings"
 WIRE_SECTION = "wire"
 GUIDES_SECTION = "guides"
 DOCKET_SECTION = "docket"
-NOTABLE_RULING_MINIMUM_NOTABILITY = 4
-BRIEF_RULING_MINIMUM_NOTABILITY = 3
-MAXIMUM_NOTABILITY = 5
 RULING_TIERS = ("precedential", "analysis", "brief", "line")
 
 
@@ -148,7 +145,6 @@ class Ruling(PublishedEntry):
     issue_label: str = ""
     outcome: str = ""
     is_precedential: bool = False
-    notability: int = 1
     panel: str = ""
     opinion_url: str = ""
     one_line_summary: str = ""
@@ -166,20 +162,10 @@ class Ruling(PublishedEntry):
         return f"/{RULINGS_SECTION}/{self.slug}/"
 
     @property
-    def is_notable(self) -> bool:
-        return self.notability >= NOTABLE_RULING_MINIMUM_NOTABILITY
-
-    @property
     def tier(self) -> str:
         if self.tier_override in RULING_TIERS:
             return self.tier_override
-        if self.is_precedential:
-            return "precedential"
-        if self.notability >= NOTABLE_RULING_MINIMUM_NOTABILITY:
-            return "analysis"
-        if self.notability >= BRIEF_RULING_MINIMUM_NOTABILITY:
-            return "brief"
-        return "line"
+        return "precedential" if self.is_precedential else "brief"
 
     @property
     def tier_rank(self) -> int:
@@ -319,7 +305,6 @@ def commentary_from_summary(summary) -> Commentary:
 
 def ruling_from_summary(summary) -> Ruling:
     front_matter = summary.front_matter
-    notability = read_positive_integer(front_matter, "notability") or 1
     entry_fields = shared_entry_fields(summary)
     caption = read_text(front_matter, "caption")
     if caption and not read_text(front_matter, "title"):
@@ -333,7 +318,6 @@ def ruling_from_summary(summary) -> Ruling:
         issue_label=read_text(front_matter, "issueLabel", "issue"),
         outcome=read_text(front_matter, "outcome"),
         is_precedential=read_boolean(front_matter, "precedential"),
-        notability=min(notability, MAXIMUM_NOTABILITY),
         panel=read_text(front_matter, "panel"),
         opinion_url=read_text(front_matter, "opinionUrl"),
         one_line_summary=read_text(front_matter, "summary"),
@@ -437,10 +421,6 @@ class SiteContent:
         return ordered[:maximum_count]
 
     @property
-    def notable_rulings(self) -> list[Ruling]:
-        return [ruling for ruling in self.rulings if ruling.is_notable]
-
-    @property
     def ruling_archive_months(self) -> list[str]:
         return sorted({ruling.archive_month for ruling in self.rulings if ruling.archive_month}, reverse=True)
 
@@ -451,12 +431,14 @@ class SiteContent:
     def standing_page_slugs(self) -> set[str]:
         return {page.slug for page in self.standing_pages}
 
-    def lead_story(self) -> Commentary | Ruling | None:
+    def lead_story(self, featured_item_id: str = "") -> Commentary | Ruling | None:
+        """The home page's lead: the Story the editors' stars put in the lead slot (``featured_item_id``), else a Story flagged ``lead``, else the newest commentary."""
+        featured = self.entry_for_item(featured_item_id) if featured_item_id else None
+        if isinstance(featured, (Commentary, Ruling)):
+            return featured
         flagged = [entry for entry in [*self.rulings, *self.commentary] if entry.is_lead]
         if flagged:
             return max(flagged, key=lambda entry: entry.sort_key)
-        if self.notable_rulings:
-            return max(self.notable_rulings, key=lambda ruling: (ruling.notability, ruling.sort_key))
         if self.commentary:
             return self.commentary[0]
         return self.rulings[0] if self.rulings else None

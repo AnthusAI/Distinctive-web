@@ -21,7 +21,7 @@ Page: `/commentary/<slug>/`.
 
 ## TTAB rulings (section `rulings`)
 
-Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight weeks by week, precedential decisions first; older weeks are on monthly archive pages at `/rulings/archive/<YYYY-MM>/`. Rulings with `notability` 4 or 5 are "notable" and get the analysis treatment.
+Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight weeks by week, precedential decisions first; older weeks are on monthly archive pages at `/rulings/archive/<YYYY-MM>/`. Which rulings are featured above the tracker is decided by the editors' star ratings (Papyrus story prominence), not by a field: a five-star ruling inside its display window leads, a four-star one is featured, and with nothing rated up the block is absent.
 
 | Field | Meaning |
 | --- | --- |
@@ -35,8 +35,7 @@ Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight wee
 | `outcome` | e.g. `Refusal affirmed`, `Opposition sustained` |
 | `precedential` | `true` or `false` |
 | `precedent` | For a precedential decision: the rule it sets, stated generally in one or two sentences without party names. When present it leads the ruling page, the tracker row (whose headline is then the `title`, which should state the rule) and the front-page cards |
-| `notability` | 1 to 5 |
-| `tier` | Optional override of how the tracker shows the ruling: `precedential`, `analysis`, `brief` or `line`. By default precedential decisions are `precedential`, notability 4–5 `analysis`, 3 `brief` (shows the `dek` as a paragraph) and 1–2 `line` (one compact line) |
+| `tier` | Optional override of how the tracker shows the ruling: `precedential`, `analysis`, `brief` or `line`. By default precedential decisions are `precedential` and the rest `brief` (shows the `dek` as a paragraph); `analysis` and `line` (one compact line) are chosen only by this override |
 | `date` | Decision date |
 | `panel` | Judges and author of the opinion |
 | `opinionUrl` | Link to the opinion on TTABVUE |

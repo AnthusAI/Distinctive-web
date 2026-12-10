@@ -7,7 +7,6 @@ precedential: false
 issue: §2(e)(1)
 issueLabel: Mere descriptiveness, §2(e)(1)
 outcome: Refusal reversed
-notability: 2
 summary: Connecting the mark to a feature of the services required multistage reasoning, so the mark is suggestive.
 title: In re [Applicant H]
 ---

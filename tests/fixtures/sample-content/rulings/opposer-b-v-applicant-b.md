@@ -7,7 +7,6 @@ precedential: false
 issue: §2(d)
 issueLabel: Likelihood of confusion, §2(d)
 outcome: Opposition sustained
-notability: 2
 summary: A shared dominant term and overlapping trade channels outweighed differences in the marks’ design elements.
 title: '[Opposer B] v. [Applicant B]'
 ---

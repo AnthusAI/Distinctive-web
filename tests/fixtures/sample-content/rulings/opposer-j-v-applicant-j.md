@@ -7,7 +7,6 @@ precedential: false
 issue: §2(d)
 issueLabel: Likelihood of confusion, §2(d)
 outcome: Opposition dismissed
-notability: 2
 summary: Different commercial impressions and distinct purchasers outweighed the shared term.
 title: '[Opposer J] v. [Applicant J]'
 ---

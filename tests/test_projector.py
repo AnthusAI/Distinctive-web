@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests   (needs requirements-publication.txt
 """
 
 import dataclasses
+import datetime as dt
 import sys
 import unittest
 from pathlib import Path
@@ -76,10 +77,11 @@ class RenderedSampleSiteTests(unittest.TestCase):
         self.assertIn("From the Board", home)
         self.assertIn("The Docket, <span>weekly.</span>", home)
 
-    def test_tracker_hero_is_the_most_notable_ruling(self):
+    def test_an_unrated_tracker_has_no_notable_block_and_prints_no_rating(self):
         tracker = self.page("rulings/index.html")
-        hero_start = tracker.index('class="ds-notable-hero"')
-        self.assertIn("Notability 5 of 5", tracker[hero_start : hero_start + 600])
+        self.assertNotIn('class="ds-notable-hero"', tracker)
+        self.assertNotIn("ds-meter", tracker)
+        self.assertNotIn("Notability", tracker)
         self.assertIn("12 decisions", tracker)
         self.assertEqual(tracker.count('data-ds-row="sponsor"'), 1)
 
@@ -234,14 +236,14 @@ class RulingTierTests(unittest.TestCase):
         rows = [row for row in self.tracker.split('<li class="ds-ruling-row')[1:] if f'href="/rulings/{slug}/"' in row.split("</li>", 1)[0]]
         return rows[0].split(f'href="/rulings/{slug}/">', 1)[1].split("</li>", 1)[0]
 
-    def test_every_ruling_gets_a_tier_from_precedential_status_and_notability(self):
-        for tier in ("precedential", "brief", "line"):
+    def test_every_ruling_gets_a_tier_from_precedential_status(self):
+        for tier in ("precedential", "brief"):
             self.assertIn(f'data-ds-tier="{tier}"', self.tracker)
 
     def test_rulings_are_grouped_by_week_with_precedential_first(self):
         self.assertIn("Week of October 12, 2026", self.tracker)
         week = self.tracker.split('data-ds-week="2026-10-12"', 1)[1].split("</section>", 1)[0]
-        self.assertLess(week.index('data-ds-tier="precedential"'), week.index('data-ds-tier="line"'))
+        self.assertLess(week.index('data-ds-tier="precedential"'), week.index('data-ds-tier="brief"'))
 
     def test_monthly_archive_pages_exist_and_are_in_the_sitemap(self):
         self.assertIn("rulings/archive/2026-09/index.html", self.files)
@@ -395,3 +397,41 @@ class EscapingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StarRatedRulingsTests(unittest.TestCase):
+    """The editors' stars, not a notability field, choose the rulings featured above the tracker and the home page lead.
+
+    Scenario: A site with no ratings has no notable block
+      Given no ruling is rated
+      Then the TTAB Rulings page has no notable block and prints no rating
+
+    Scenario: A five-star ruling in its display window leads
+      Given a ruling rated five stars and one rated four stars, both inside their windows
+      Then the Rulings page shows the five-star ruling as the hero and the four-star ruling as a card
+      And the home page leads with the five-star ruling
+      And no page prints a rating or a meter
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rated = build_local_site.render_site(
+            SAMPLE_CONTENT, {"rulings/in-re-applicant-c": 5, "rulings/opposer-b-v-applicant-b": 4}, today=dt.date(2026, 10, 20)
+        )
+        cls.tracker = cls.rated["rulings/index.html"].decode("utf-8")
+        cls.home = cls.rated["index.html"].decode("utf-8")
+
+    def test_a_five_star_ruling_is_the_hero_and_a_four_star_ruling_a_notable_card(self):
+        hero = self.tracker.split('class="ds-notable-hero"', 1)[1].split("</article>", 1)[0]
+        self.assertIn('href="/rulings/in-re-applicant-c/"', hero)
+        self.assertIn('href="/rulings/opposer-b-v-applicant-b/"', self.tracker.split('class="ds-notable-card"', 1)[1].split("</article>", 1)[0])
+
+    def test_no_rating_is_printed(self):
+        for page in (self.tracker, self.home):
+            self.assertNotIn("ds-meter", page)
+            self.assertNotIn("Notability", page)
+            self.assertNotIn("stars", page.lower().replace("<style", ""))
+
+    def test_a_five_star_ruling_leads_the_home_page(self):
+        lead = self.home.split('class="ds-lead-story"', 1)[1].split("</article>", 1)[0]
+        self.assertIn('href="/rulings/in-re-applicant-c/"', lead)

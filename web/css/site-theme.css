@@ -539,34 +539,6 @@ img {
   text-transform: uppercase;
 }
 
-/* Notability meter */
-
-.ds-meter {
-  display: flex;
-  gap: 3px;
-}
-
-.ds-meter__segment {
-  width: 12px;
-  height: 5px;
-  border-radius: 2px;
-  background: var(--ds-rule);
-}
-
-.ds-meter__segment--filled {
-  background: var(--ds-accent-fill);
-}
-
-.ds-meter--medium .ds-meter__segment {
-  width: 14px;
-  height: 6px;
-}
-
-.ds-meter--large .ds-meter__segment {
-  width: 18px;
-  height: 8px;
-}
-
 /* Sponsor units */
 
 .ds-sponsor-eyebrow {
@@ -1607,15 +1579,6 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-}
-
-.ds-notable-hero__rating {
-  font-family: var(--ds-mono-font);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ds-accent);
 }
 
 .ds-notable-hero__headline {

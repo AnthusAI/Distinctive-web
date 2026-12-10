@@ -7,7 +7,6 @@ precedential: true
 issue: Genericness
 issueLabel: Genericness
 outcome: Opposition sustained
-notability: 4
 summary: Dictionary definitions and competitor use showed the public understands the term as the name of the genus of goods.
 title: 'When competitors use your word for the product: an opposition sustained on genericness'
 dek: Dictionary definitions plus competitor usage were enough to show the public understands the term as the name of the goods.

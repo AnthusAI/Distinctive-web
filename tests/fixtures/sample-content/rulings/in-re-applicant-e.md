@@ -8,7 +8,6 @@ precedent: "[The rule this decision sets, stated generally: third-party registra
 issue: §2(d)
 issueLabel: §2(d) likelihood of confusion; DuPont factor 6 (number and nature of similar marks)
 outcome: Refusal affirmed
-notability: 5
 ownerTakeaway: "[Two or three plain-language sentences on what this decision means for someone choosing or filing a mark.]"
 guide: searching-before-you-file
 lead: true
