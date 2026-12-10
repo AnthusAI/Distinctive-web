@@ -1,5 +1,6 @@
 ---
-date: '2026-10-02'
+decisionDate: '2026-10-02'
+publishedAt: '2026-10-19'
 caption: In re [Applicant E]
 proceeding: Ex parte appeal
 proceedingNumber: Serial No. [00000000]
@@ -8,10 +9,8 @@ precedent: "[The rule this decision sets, stated generally: third-party registra
 issue: §2(d)
 issueLabel: §2(d) likelihood of confusion; DuPont factor 6 (number and nature of similar marks)
 outcome: Refusal affirmed
-notability: 5
 ownerTakeaway: "[Two or three plain-language sentences on what this decision means for someone choosing or filing a mark.]"
 guide: searching-before-you-file
-lead: true
 summary: Third‑party registrations offered without evidence of use did not show the cited mark was weak or entitled to a narrow scope of protection.
 title: Third‑party registrations alone do not prove a crowded field
 dek: The applicant arrived with a stack of similar registrations and argued the cited mark was weak. The Board affirmed the refusal anyway. Why registrations alone rarely prove a crowded field — and what evidence of actual use does.

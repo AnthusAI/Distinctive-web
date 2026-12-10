@@ -14,6 +14,8 @@ Needs the Python requirements in ``requirements-publication.txt``.
 from __future__ import annotations
 
 import argparse
+import dataclasses
+import datetime as dt
 import re
 import shutil
 import sys
@@ -53,7 +55,7 @@ def projected_item_from_file(content_directory: Path, path: Path) -> ProjectedIt
         page_title=stored["pageTitle"],
         front_matter=dict(stored["frontMatter"]),
         aliases=tuple(stored["frontMatter"].get("aliases") or ()),
-        published_at=str(stored["frontMatter"].get("date") or "") or None,
+        published_at=str(stored["frontMatter"].get("publishedAt") or stored["frontMatter"].get("date") or "") or None,
     )
     return ProjectedItem(summary=summary, source_text=source_text)
 
@@ -65,10 +67,15 @@ def site_index_from_directory(content_directory: Path) -> tuple[SiteIndex, dict[
     return SiteIndex(items=summaries, load_item=items_by_id.__getitem__), items_by_id
 
 
-def render_site(content_directory: Path) -> dict[str, bytes]:
-    """Every file the standard Papyrus front end writes for the content folder, keyed by site path."""
+def render_site(content_directory: Path, stars_by_item_id: dict[str, int] | None = None, today: dt.date | None = None) -> dict[str, bytes]:
+    """Every file the standard Papyrus front end writes for the content folder, keyed by site path. ``stars_by_item_id`` stands in for the editors' private ratings and ``today`` for the projection day their display windows count from."""
     projector = StandardMarkusProjector.from_static_directory(WEB_DIRECTORY, environ={"PAPYRUS_SITE_PUBLIC_URL": PREVIEW_ORIGIN})
+    if today:
+        projector.clock = lambda: today
     site, items_by_id = site_index_from_directory(content_directory)
+    if stars_by_item_id:
+        summaries = tuple(dataclasses.replace(summary, lineage_id=summary.item_id) for summary in site.items)
+        site = dataclasses.replace(site, items=summaries, story_stars=dict(stars_by_item_id))
     files = dict(projector.static_files())
     for item in items_by_id.values():
         files.update(projector.item_pages(item, site))

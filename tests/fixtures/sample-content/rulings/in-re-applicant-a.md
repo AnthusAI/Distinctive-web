@@ -7,7 +7,6 @@ precedential: true
 issue: §2(e)(1)
 issueLabel: Mere descriptiveness, §2(e)(1)
 outcome: Refusal affirmed
-notability: 3
 summary: Two descriptive terms combined, with no incongruity or new meaning, remain merely descriptive of the goods.
 title: In re [Applicant A]
 ---

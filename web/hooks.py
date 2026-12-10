@@ -99,9 +99,25 @@ def _inner_page(settings, content, section, main_html: str, notice: str | None =
     )
 
 
-def _listing_body(settings, content, section: str, listing) -> str:
+def _featured_rulings(page, content) -> list[Ruling]:
+    """The rulings the editors' stars put in a lead or feature slot of the listing block, in reading order. The hook never sees a rating, only the tier."""
+    placements = page.prominent(page.ranked(page.listing.entries), block="listing", lead=1, feature=2)
+    featured = (content.entry_for_item(placement.entry.summary.item_id) for placement in placements if placement.featured)
+    return [entry for entry in featured if isinstance(entry, Ruling)]
+
+
+def _home_lead_item_id(page) -> str:
+    """The item the stars put in the home page's lead slot, or an empty string."""
+    stories = [entry for entry in page.entries if entry.summary.section in (RULINGS_SECTION, COMMENTARY_SECTION)]
+    placements = page.prominent(page.ranked(stories), block="home", lead=1, feature=0)
+    return next((placement.entry.summary.item_id for placement in placements if placement.tier == "lead"), "")
+
+
+def _listing_body(page, settings, content, section: str, listing) -> str:
     if section == RULINGS_SECTION:
-        return _inner_page(settings, content, RULINGS_SECTION, markup.rulings_page_body(settings, content), notice=_RULINGS_NOTICE)
+        return _inner_page(
+            settings, content, RULINGS_SECTION, markup.rulings_page_body(settings, content, _featured_rulings(page, content)), notice=_RULINGS_NOTICE
+        )
     if section == WIRE_SECTION:
         return _inner_page(settings, content, "wire", markup.wire_page_body(settings, content), notice=_WIRE_NOTICE)
     if section == COMMENTARY_SECTION:
@@ -143,12 +159,12 @@ def page_body(page):
     if page.kind == "home":
         body = (
             markup.home_site_header(settings, content)
-            + markup.home_page_body(settings, content)
+            + markup.home_page_body(settings, content, _home_lead_item_id(page))
             + markup.site_footer(settings, content, show_links=True)
             + markup.confirmation_toast()
         )
     elif page.kind == "listing":
-        body = _listing_body(settings, content, page.listing.section, page.listing)
+        body = _listing_body(page, settings, content, page.listing.section, page.listing)
     elif page.kind == "archive":
         body = _inner_page(
             settings, content, RULINGS_SECTION, markup.ruling_archive_page_body(settings, content, page.listing.group), notice=_ARCHIVE_NOTICE

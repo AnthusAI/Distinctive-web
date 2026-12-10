@@ -12,9 +12,22 @@
     "prominence"
   ],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "0720f9a3-c154-4637-8b04-011a14c72ae1",
+      "author": "home",
+      "text": "2026-12-10, Ryan: per-site display windows set to 5 stars 90 days and 4 stars 45 days (web/projection.json listings.prominence.dwellDays, PR 61). Why: Distinctive publishes rarely, so the Papyrus defaults (21 and 7 days, which Machines on Machines keeps) left every Story outside its window and drew the whole site as minimum cards. Found while checking the preview: rulings published before PR 61 carry the decision date in front matter date, so the window counts from the decision (Wemby is dated June 24 and is outside 90 days). New rulings use decisionDate. The 13 existing rulings need date renamed to decisionDate (new versions) before their windows count from the publish date.",
+      "created_at": "2026-12-10T14:35:25.921207Z",
+      "comment_type": "default",
+      "agent": {
+        "platform": "claude_code",
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Code"
+      }
+    }
+  ],
   "created_at": "2026-12-10T12:15:58.911008Z",
-  "updated_at": "2026-12-10T12:16:01.146027Z",
+  "updated_at": "2026-12-10T14:35:25.921522Z",
   "closed_at": null,
   "agent": {
     "platform": "claude_code",

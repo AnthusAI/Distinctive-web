@@ -15,13 +15,12 @@ Page: `/commentary/<slug>/`.
 | `date` | Publication date (falls back to the publish time) |
 | `readMinutes` | Reading time |
 | `tags` | Topics; drive "Filed under" and "More on …" |
-| `lead` | `true` to lead the front page |
 | `ownerTakeaway` | Plain-language takeaway for brand owners, shown in a box above the body |
 | `guide` | Slug of the Before You File guide the takeaway links to |
 
 ## TTAB rulings (section `rulings`)
 
-Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight weeks by week, precedential decisions first; older weeks are on monthly archive pages at `/rulings/archive/<YYYY-MM>/`. Rulings with `notability` 4 or 5 are "notable" and get the analysis treatment.
+Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight weeks by week, precedential decisions first; older weeks are on monthly archive pages at `/rulings/archive/<YYYY-MM>/`. Which rulings are featured above the tracker is decided by the editors' star ratings (Papyrus story prominence), not by a field: a five-star ruling inside its display window leads, a four-star one is featured, and with nothing rated up the block is absent.
 
 | Field | Meaning |
 | --- | --- |
@@ -35,14 +34,13 @@ Page: `/rulings/<slug>/`. The tracker at `/rulings/` groups the latest eight wee
 | `outcome` | e.g. `Refusal affirmed`, `Opposition sustained` |
 | `precedential` | `true` or `false` |
 | `precedent` | For a precedential decision: the rule it sets, stated generally in one or two sentences without party names. When present it leads the ruling page, the tracker row (whose headline is then the `title`, which should state the rule) and the front-page cards |
-| `notability` | 1 to 5 |
-| `tier` | Optional override of how the tracker shows the ruling: `precedential`, `analysis`, `brief` or `line`. By default precedential decisions are `precedential`, notability 4–5 `analysis`, 3 `brief` (shows the `dek` as a paragraph) and 1–2 `line` (one compact line) |
-| `date` | Decision date |
+| `tier` | Optional override of how the tracker shows the ruling: `precedential`, `analysis`, `brief` or `line`. By default precedential decisions are `precedential` and the rest `brief` (shows the `dek` as a paragraph); `analysis` and `line` (one compact line) are chosen only by this override |
+| `decisionDate` | The Board's decision date, shown on the ruling and used for its week. Leave `date` out: it is the publish date, and Papyrus counts the star display window from it (rulings published before this change still carry the decision in `date`, which is read when `decisionDate` is absent) |
 | `panel` | Judges and author of the opinion |
 | `opinionUrl` | Link to the opinion on TTABVUE |
 | `whyNotable` | List of reasons, shown on the tracker's lead card |
 | `marks` | `applicant` and `cited`, each with `mark`, `number`, `goods` and optional `label` |
-| `author`, `readMinutes`, `tags`, `lead`, `ownerTakeaway`, `guide` | As for commentary |
+| `author`, `readMinutes`, `tags`, `ownerTakeaway`, `guide` | As for commentary |
 
 The newsletter signup box is placed before the body's second `##` section.
 
