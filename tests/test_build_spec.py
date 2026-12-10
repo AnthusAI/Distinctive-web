@@ -8,9 +8,9 @@ Gherkin (observable behaviour; the executable checks are below):
   Scenario: The build registers procedures, applies agents and reconciles schedules after the backend deploys
     Then "amplify.yml" runs these commands in order
       | npx papyrus-infra backend-deploy       |
-      | papyrus procedures seed-required       |
-      | papyrus agents apply                   |
-      | papyrus agents schedules --site distinctive|
+      | papyrus.site_build seed-required       |
+      | papyrus.site_build apply-definitions   |
+      | papyrus.site_build sync-schedules --brand distinctive|
 
   Scenario: The build installs the Papyrus CLI at the version the site pins
     Then the CLI version in "amplify.yml" equals "papyrusVersion" in "infra/site.json"
@@ -35,9 +35,9 @@ class BuildSpecTest(unittest.TestCase):
         position = -1
         for wanted in (
             "npx papyrus-infra backend-deploy",
-            "papyrus procedures seed-required",
-            "papyrus agents apply",
-            f"papyrus agents schedules --site {self.site['brand']}",
+            "papyrus.site_build seed-required",
+            "papyrus.site_build apply-definitions",
+            f"papyrus.site_build sync-schedules --brand {self.site['brand']}",
         ):
             following = [index for index, line in enumerate(lines) if index > position and wanted in line]
             self.assertTrue(following, f"no command containing {wanted!r} after position {position}")
