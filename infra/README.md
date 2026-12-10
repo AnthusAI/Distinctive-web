@@ -13,7 +13,7 @@ Synthesis only prints and writes `cdk.out/`. Deploying is a separate, reviewed s
 
 The public site is the S3 projection that the CMS backend creates (`backend.publication` in `../papyrus.config.ts`). `site.json` has no `reader` and no domain, so the stack creates only the CMS app (`distinctive-cms`) and no Amplify domain association.
 
-`edge/distinctive-mark.yaml` is the CloudFormation stack `papyrus-edge-distinctive-mark`: one CloudFront distribution for `distinctive-mark.com` and `www.distinctive-mark.com`. The default behavior serves the site bucket through origin access control; `/newsroom*`, `/_next/*` and `/api/*` go to the CMS app's `main` branch (`main.<appId>.amplifyapp.com`) uncached, with the viewer's host in `x-forwarded-host`. The brand's `newsroomBasePath` is `/newsroom`.
+`edge/distinctive-mark.yaml` is the CloudFormation stack `papyrus-edge-distinctive-mark`: one CloudFront distribution for `distinctive-mark.com` and `www.distinctive-mark.com`. The default behavior serves the site bucket through origin access control; `/newsroom*`, `/_next/*`, `/api/*`, `/cli/*`, `/.well-known/papyrus-cli.json` and the MCP OAuth routes (`/.well-known/oauth-*`, `/mcp/*`) go to the CMS app's `main` branch (`main.<appId>.amplifyapp.com`) uncached, with the viewer's host in `x-forwarded-host`. The brand's `newsroomBasePath` is `/newsroom`.
 
 Order, because the stack needs the bucket and the redirects store the backend creates, and the backend needs the real distribution ARN:
 
