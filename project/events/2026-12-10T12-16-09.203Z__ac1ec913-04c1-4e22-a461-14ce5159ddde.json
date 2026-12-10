@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "ac1ec913-04c1-4e22-a461-14ce5159ddde",
+  "issue_id": "dist-ccbc87ca-d167-49fe-a19b-b8cfb5ee9eb6",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T12:16:09.203Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Home: draw the lead and features with page.prominent(block home)",
+    "description": "web/hooks.py and distinctive_markup.home_page_body: replace content.lead_story and the commentary row with Placements of block home; keep the Board sidebar, Wire band, guides band and newsletter band. Gherkin: unrated site renders as today; five-star Story leads.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+    "labels": [],
+    "agent": {
+      "platform": "claude_code",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Code"
+    }
+  }
+}

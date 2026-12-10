@@ -1,0 +1,25 @@
+{
+  "id": "dist-ec89276d-4b6e-4925-a6a2-964d32a17517",
+  "title": "TTAB Rulings: stars or notability pick the notable rulings (needs Ryan)",
+  "description": "rulings_page_body picks Notable rulings by notability and tier. Decide whether the editors' stars replace that, then draw notable_ruling_hero and cards from Placements of block listing. The weekly list and its filters stay.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-10T12:16:09.228817Z",
+  "updated_at": "2026-12-10T12:16:09.228839Z",
+  "closed_at": null,
+  "agent": {
+    "platform": "claude_code",
+    "model": "claude-sonnet-5-5",
+    "name": "Claude Code"
+  },
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

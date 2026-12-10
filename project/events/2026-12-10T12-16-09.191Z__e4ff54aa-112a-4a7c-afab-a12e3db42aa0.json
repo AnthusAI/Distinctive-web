@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "e4ff54aa-112a-4a7c-afab-a12e3db42aa0",
+  "issue_id": "dist-5a13eb6c-7ab1-4fd6-bbfd-5750fda265a8",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T12:16:09.191Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Bump Papyrus to the release with the core newspaper-front layout",
+    "description": "Blocked on the Papyrus release that carries the standard papyrus- row classes (parallel Papyrus task). Bump on develop through this repository's pin edit (package.json, infra/package.json, infra/site.json, requirements-publication.txt, locks, amplify.yml via print-buildspec).",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+    "labels": [],
+    "agent": {
+      "platform": "claude_code",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Code"
+    }
+  }
+}

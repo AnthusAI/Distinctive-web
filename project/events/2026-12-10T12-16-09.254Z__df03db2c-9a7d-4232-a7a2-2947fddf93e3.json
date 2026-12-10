@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "df03db2c-9a7d-4232-a7a2-2947fddf93e3",
+  "issue_id": "dist-8567d545-6824-44a0-8b5b-4a7d4ba2e2a6",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T12:16:09.254Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Rate the 39 published Stories so the tiers have something to show",
+    "description": "No ratings exist on Distinctive today, so nothing would be featured. Ratings are the editors' (default three stars per the rating policy); until then the pages render as they do now.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+    "labels": [],
+    "agent": {
+      "platform": "claude_code",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Code"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+  "title": "Adopt Papyrus story prominence (star-sized newspaper-front blocks) on the index pages",
+  "description": "Goal: the Distinctive index pages (home, TTAB Rulings, Commentary, Before You File) draw Stories in the standard Papyrus prominence rows, sized by the editors' star ratings (5 stars lead, 4 stars feature, everything else minimum card), as Papyrus designs it (Papyrus epic PPY-3c4b68, docs/standard-site.md \"Story prominence on index pages\"). Layout and visual changes are not released until Ryan has seen them on a LAN preview and approved.\n\nState on 2026-12-10: the site is on Papyrus 6.1.2 on develop (not yet released to main). Its index pages are not core listings. They are composed by the one page_body hook (web/hooks.py) from web/distinctive_markup.py, with its own cards (ds-lead-story, ds-commentary-card, ds-guide-card, ruling rows). So prominence turns on through the hook argument path, page.prominent(entries, block=...), not through an include attribute. All 39 published items are unrated today (no ratings found), so turning prominence on changes nothing visible until editors rate Stories: Papyrus renders a site where nothing is featured exactly as before.\n\nDo not copy Machines on Machines' _newspaper_fronts, .mom-front* CSS or script: the newspaper layout is moving into Papyrus core as standard papyrus- classes (a parallel Papyrus task). Wait for that release, then bump.\n\nPages and what turns on:\n- Home (page.kind home): lead story slot (content.lead_story: today a notability-based choice) and the Commentary row. Use block \"home\" for the lead plus features over rulings and commentary together; keep the Board sidebar, the Wire dark band, the guides band and the newsletter band as they are.\n- /commentary/ (block \"listing\"): replace the flat ds-commentary-grid with prominence rows. The cleanest fit; 5 published Stories.\n- /rulings/ (block \"listing\"): the notable-rulings hero and grid (ranking by notability) becomes stars-driven; the weekly list with filters stays a list. Needs a decision: stars or notability decide what is notable (Ryan).\n- /guides/ (block \"sectionFront\" or none): guides are grouped in series, and Papyrus does not plan a groupBy section. Recommend leaving guides unfeatured.\n- /wire/: a link list with no Story pages (pages false). Not featured.\n- Docket archive and standing pages: not featured.\n- Hook call shape: placements = page.prominent(entries, block=...), then draw each Placement (tier, pattern, row, slot, columns) with the site's card markup inside the papyrus- row classes.\n\nWhat the theme must style: after the Papyrus release that carries the standard classes, the row, lead, feature and minimum-card classes: ds- card variants for tier lead (largest, picture and dek), feature (middle) and minimum (headline and dek), at 3, 2 and 1 columns, light and dark; the ds-lead-story and ds-commentary-card designs reused inside the rows; ruling cards keep the notability meter and outcome badge; no rating is ever printed. Read the layout names only (papyrus-row--lead, data-tier). Papyrus carries the layout rules in assets/papyrus-prominence.css; the theme supplies typography and colour.\n\nTests: Gherkin scenarios in tests/ for each page: unrated site renders as today; a five-star Story in its window leads; a four-star Story features; nothing prints a star.",
+  "type": "epic",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [
+    "prominence"
+  ],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-10T12:15:58.911008Z",
+  "updated_at": "2026-12-10T12:16:01.146027Z",
+  "closed_at": null,
+  "agent": {
+    "platform": "claude_code",
+    "model": "claude-sonnet-5-5",
+    "name": "Claude Code"
+  },
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

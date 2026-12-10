@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "event_id": "7444c1c6-affe-4136-bdfe-8721321f8293",
+  "issue_id": "dist-2d2ce9f1-f934-4ef6-b534-3e8f08cf0074",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T12:16:09.241Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Theme: style the lead, feature and minimum tiers in site-theme.css",
+    "description": "After the Papyrus classes are released: ds- card variants per tier (three, two and one column, light and dark), ruling cards keep the notability meter and outcome badge, no rating printed. Review on a LAN preview with Ryan before any release.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "dist-89a54754-27fe-43ff-b6a3-6533ac135b9d",
+    "labels": [],
+    "agent": {
+      "platform": "claude_code",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Code"
+    }
+  }
+}
