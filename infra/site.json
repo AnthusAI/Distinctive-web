@@ -15,7 +15,7 @@
     "configurationSet": "papyrus-distinctive",
     "eventTopicName": "papyrus-newsletter-events-distinctive"
   },
-  "papyrusVersion": "6.6.1",
+  "papyrusVersion": "6.7.1",
   "cms": {
     "staging": false,
     "cognitoDomainPrefix": "papyrus-distinctive-cms",
@@ -36,21 +36,6 @@
     "buildTimeoutMinutes": 120,
     "mcp": {
       "enabled": true,
-      "oauthClients": {
-        "antigravity": [
-          "https://antigravity.google/oauth-callback",
-          "https://antigravity.google.com/oauth/callback"
-        ],
-        "claude": [
-          "https://claude.ai/api/mcp/auth_callback"
-        ],
-        "claude-code": [
-          "http://localhost:8977/callback"
-        ],
-        "codex": [
-          "http://127.0.0.1:8978/callback"
-        ]
-      },
       "renewableStaff": true
     }
   },
