@@ -1,6 +1,6 @@
 # Distinctive Mark publication
 
-This repository holds only what is specific to Distinctive Mark™ (distinctive-mark.com). The newsroom application, the Amplify Gen 2 backend, the S3 projection engine and the deployment constructs come from the pinned `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package (exact pins, currently 6.8.0). Do not copy Papyrus code into this repository. Fix Papyrus in the Papyrus repository and bump the pins.
+This repository holds only what is specific to Distinctive Mark™ (distinctive-mark.com). The newsroom application, the Amplify Gen 2 backend, the S3 projection engine and the deployment constructs come from the pinned `@anthusai/papyrus` npm package and the `papyrus-newsroom[markus]` Python package (exact pins, currently 6.9.0). Do not copy Papyrus code into this repository. Fix Papyrus in the Papyrus repository and bump the pins.
 
 Procedures run on Tactus. Relevance classification for other monitors comes from Cyclotron; the TTAB monitor uses no Cyclotron.
 
@@ -27,6 +27,7 @@ Procedures run on Tactus. Relevance classification for other monitors comes from
 - `.claude/skills/ttab-ruling-analysis/SKILL.md`: how an agent turns a new TTAB decision into a checked draft ruling page. Procedure only; the editorial rules are fetched from the newsroom at run time.
 - `.claude/skills/ruling-fact-check/SKILL.md`, `.claude/skills/ruling-copy-edit/SKILL.md`: the procedures of the two stage bots that follow the analysis.
 - `procedures/ttab_ruling_analysis.tac`, `procedures/ruling_fact_check.tac`, `procedures/ruling_copy_edit.tac`: the Tactus procedures that run those skills (one `gpt-6-luna` agent each). They save drafts, never change the stage and never publish.
+- `papyrus-site-agents/`: one agent definition for each of the three automations (`distinctive-ttab`, `distinctive-ruling-fact-check`, `distinctive-ruling-copy-edit`). Each names its existing automation (`automation:`), what starts it, and exactly the operations its procedure calls; `papyrus procedures set-rung --id <definition id>` sets the rung of its responsibility. They need a Papyrus release that reads `automation` and the monitor and stage wakes (PPY-0b0f90); bump the pins before a release of this site.
 - `tests/`: Python unit tests (`test_projector.py`). `tests/fixtures/sample-content/` holds placeholder items in the CMS layout, used only by `bin/build_local_site.py` and the tests. Never import them into the CMS: the live site is rendered from CMS items alone.
 - `bin/build_local_site.py`: renders the fixtures into `web/dist-local/` for a local preview.
 - `docs/content-model.md`: what editors fill in for each section.

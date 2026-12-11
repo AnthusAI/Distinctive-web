@@ -1,0 +1,40 @@
+schemaVersion: 1
+id: distinctive-ttab
+version: 1
+responsibility: research
+procedure: distinctive.ttab.ruling-analysis
+automation: distinctive.ttab
+wakes:
+  monitor:
+    id: ttab
+serialBy: subject
+paid: true
+safeToRepeat: false
+operations:
+  stories_create: draft
+  stories_register_source: draft
+  stories_link_reference: draft
+  stories_set_slug: draft
+  stories_save_version: draft
+tier: work
+template:
+  trigger: 'A new TTAB Board decision: the TTAB monitor''s delivery to the Distinctive publication starts this procedure once for each decision, through the automation distinctive.ttab. The wake is the automation''s own monitor trigger; this definition names it and the apply checks it, and it adds no listener.'
+  inputs: The proceeding, the opinion PDF's address, the corpus, an existing Story for the decision when one is on the board, and the ttab-ruling-analysis skill. The editorial rules are read from the newsroom at run time.
+  decision: Whether the decision is a precedent or a pattern, how notable it is, and what the draft ruling page says, after reading every page of the opinion. Points the analyst was unsure how to state are returned, never smoothed over.
+  mayWrite:
+  - The run record
+  - A new Story in the rulings section at stage reporting, with its address (slug) set from the caption (draft)
+  - One draft version of that Story holding the analysis (draft)
+  - The opinion registered as a pending Reference in the corpus, and linked to the Story as cited (draft)
+  mustNever:
+  - Publish or schedule a Story, or move its stage
+  - Rate a Story
+  - 'Write a draft above its rung: at observe it writes nothing but its run record'
+  - State a legal holding, quotation or pin cite it did not read in the opinion
+  seenAndReversed: The draft ruling is on the board at reporting and in its editor, with its version history; the run is on the Automation page. A person edits or discards the draft, and unlinks the Reference.
+  records: One run record for each decision, with the policy version and rung it ran under, every gate answer, the Story, the version and the points left uncertain.
+  fails: Closed. A run that cannot read the opinion or whose model answer is unusable writes no draft and ends failed; a write the rung does not allow is refused before it happens and the run ends asked or failed with the gate's answers on its record.
+  costAndBound: One analyst agent run for each decision, at most 12 work turns and one report, inside the site's monthly budget and the automation's timeout and concurrency limits.
+  measured: How often an editor publishes the draft unchanged, edits it, or discards it, and how many uncertain points the analyst raised. No measure is built yet.
+  gherkin:
+  - story-operations-gate.feature

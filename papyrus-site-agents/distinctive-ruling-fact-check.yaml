@@ -1,0 +1,37 @@
+schemaVersion: 1
+id: distinctive-ruling-fact-check
+version: 1
+responsibility: fact_check
+procedure: distinctive.ruling.fact-check
+automation: distinctive.ruling.fact-check
+wakes:
+  stage:
+    'on': reporting
+    next: copywriting
+serialBy: subject
+paid: true
+safeToRepeat: false
+operations:
+  stories_save_version: draft
+  stories_set_stage: draft
+tier: work
+template:
+  trigger: A ruling Story enters the reporting stage. The wake is the automation's own story-stage trigger (reporting, then copywriting); this definition names it and the apply checks it, and it adds no listener.
+  inputs: The draft version that entered the stage, the whole opinion PDF read page by page, and the ruling-fact-check skill. The editorial rules are read from the newsroom at run time.
+  decision: Whether every fact, holding, quotation, pin cite and citation in the draft is in the opinion; what to correct, and what cannot be verified. It did not write the draft.
+  mayWrite:
+  - The run record
+  - One corrected version of the Story, only when something changed (draft)
+  - After a completed run that does not hold, the engine's move of the Story from reporting to copywriting (draft)
+  mustNever:
+  - Publish or schedule a Story
+  - 'Move the Story itself: the engine moves it after a run that returns a version and does not hold'
+  - Change anything the opinion does not support, or fill a gap from memory
+  - 'Write or move above its rung: a refused write or move leaves the Story where it is and says why'
+  seenAndReversed: The corrected version and the trail of the move are in the Story's version history and stage moves, labelled as this automation's; a flag review request says when the Story was held or not moved. A person restores the earlier version or moves the Story back.
+  records: One run record for each Story and version, with the policy version and rung, every gate answer, the corrections, the points that could not be verified and whether the opinion was read in full.
+  fails: Closed. A run that could not read the opinion holds the Story with a flag review request; a failed or timed-out run leaves it in reporting with a flag; a run or move the rung does not allow is refused and recorded.
+  costAndBound: One fact-checker agent run for each Story and version, at most 12 work turns and one report, inside the site's monthly budget and the automation's limits and hop limit.
+  measured: How many corrections a person later reverses and how many errors a person finds after this check. No measure is built yet.
+  gherkin:
+  - story-operations-gate.feature
