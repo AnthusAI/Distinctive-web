@@ -70,3 +70,4 @@ jobs:
         env:
           PAPYRUS_GRAPHQL_AUTH: iam
           PAPYRUS_GRAPHQL_ENDPOINT: https://clfuv4t3orfsnbe4kfmkbkocpq.appsync-api.us-east-1.amazonaws.com/graphql
+          PAPYRUS_TENANT_ID: distinctive
