@@ -1,0 +1,38 @@
+schemaVersion: 1
+id: distinctive-ruling-copy-edit
+version: 1
+responsibility: improve
+procedure: distinctive.ruling.copy-edit
+automation: distinctive.ruling.copy-edit
+wakes:
+  stage:
+    'on': copywriting
+    next: typesetting
+serialBy: subject
+paid: true
+safeToRepeat: false
+operations:
+  stories_check_version: observe
+  stories_save_version: draft
+  stories_set_stage: draft
+tier: work
+template:
+  trigger: A ruling Story enters the copywriting stage. The wake is the automation's own story-stage trigger (copywriting, then typesetting); this definition names it and the apply checks it, and it adds no listener.
+  inputs: The fact-checked draft version that entered the stage, the editorial checks' findings for it, and the ruling-copy-edit skill. The editorial rules and house style are read from the newsroom at run time.
+  decision: Which findings to fix in the wording, and which to leave because a fix would change a legal fact, holding, quotation, pin cite or citation; those are returned, never fixed.
+  mayWrite:
+  - The run record, and the stored result of the editorial check of a version
+  - One revised version of the Story, only when something changed (draft)
+  - After a completed run that does not hold, the engine's move of the Story from copywriting to typesetting (draft)
+  mustNever:
+  - Change a legal fact, holding, quotation, pin cite or citation
+  - Publish or schedule a Story
+  - 'Move the Story itself: the engine moves it after a run that returns a version and does not hold'
+  - 'Write or move above its rung: a refused write or move leaves the Story where it is and says why'
+  seenAndReversed: The revised version and the trail of the move are in the Story's version history and stage moves, labelled as this automation's; a flag review request says when the Story was held or not moved. A person restores the earlier version or moves the Story back.
+  records: One run record for each Story and version, with the policy version and rung, every gate answer, the remaining findings and those left because a fix would change a legal fact.
+  fails: Closed. An error finding that survives, or one whose fix would change a legal fact, holds the Story with a flag review request; a failed or timed-out run leaves it in copywriting with a flag; a run or move the rung does not allow is refused and recorded.
+  costAndBound: One copy-editor agent run for each Story and version, at most 12 work turns and one report, inside the site's monthly budget and the automation's limits and hop limit.
+  measured: How many of its revisions a person later reverses, and how many findings remain when a person publishes. No measure is built yet.
+  gherkin:
+  - story-operations-gate.feature
