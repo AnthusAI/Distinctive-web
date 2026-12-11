@@ -216,3 +216,7 @@ Known gaps:
 - `infra/README.md`: the CMS app stack and the edge stack.
 - Papyrus guides (in the Papyrus repository), for example "Building a Papyrus static site" and `docs/site-hosting.md`.
 - The Kanbus board: project key `dist`, via `kbs`.
+
+## Figures
+
+The figure design system (Distinctive Mark Figures) lives in `design/figures/design-system/`, in Papyrus's native layout: `tokens.json` is the source, `figures.json` maps figure roles to tokens, `README.md` and `components/*/README.md` are the guide agents read (`papyrus figures design show --guide`), and `fonts/` holds the TTF faces the renderer embeds. It is a fork of Machines on Machines Figures with this site's fonts and colours; the matching Claude Design System artifact is https://claude.ai/artifact/74iJG1GZ9k34dAZDrcLJDc. The `design-system` job in `.github/workflows/deploy.yml` publishes it to the newsroom after each deploy (`papyrus figures publish-design-system`).

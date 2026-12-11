@@ -1,0 +1,110 @@
+/* Distinctive Mark Figures — generated from tokens.json */
+@font-face { font-family: "Inter Tight"; src: url("fonts/InterTight-Variable.ttf"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root, [data-theme="light"] {
+  --page: #f7f8fa;
+  --surface-frame: #e5e8ed;
+  --surface-canvas: #f7f8fa;
+  --surface-region: #eef0f4;
+  --surface-region-strong: #e1e4ea;
+  --ink-strong: #121417;
+  --ink: #33383e;
+  --ink-muted: #4e545c;
+  --ink-faint: #b0b5bc;
+  --stroke-subtle: #d4d6d2;
+  --stroke: #767c85;
+  --signal: #1d3fd8;
+  --signal-tint: #f8e2a8;
+  --signal-ink: #1d3fd8;
+  --machine: #3e6a8f;
+  --machine-tint: #dde7ef;
+  --machine-ink: #2f5576;
+  --human: #3f7a4f;
+  --human-tint: #dcebdf;
+  --human-ink: #2f6340;
+  --model: #6b4fb0;
+  --model-tint: #e6e0f4;
+  --model-ink: #563d9a;
+  --alert: #b0413a;
+  --alert-tint: #f5dcd8;
+  --alert-ink: #962f29;
+  --ramp-1: #dde7ef;
+  --ramp-2: #b5c8d7;
+  --ramp-3: #8ea8bf;
+  --ramp-4: #6689a7;
+  --ramp-5: #3e6a8f;
+  --brand: #1d3fd8;
+  --on-brand: #f7f8fa;
+}
+[data-theme="dark"] {
+  --page: #0f1115;
+  --surface-frame: #1f2329;
+  --surface-canvas: #0f1115;
+  --surface-region: #1a1d23;
+  --surface-region-strong: #252a32;
+  --ink-strong: #eceef1;
+  --ink: #c7cbd1;
+  --ink-muted: #9aa1aa;
+  --ink-faint: #3e444d;
+  --stroke-subtle: #262b33;
+  --stroke: #737b86;
+  --signal: #8fa3ff;
+  --signal-tint: #3d331a;
+  --signal-ink: #a9b8ff;
+  --machine: #8fb3d4;
+  --machine-tint: #1d2a37;
+  --machine-ink: #a8c4de;
+  --human: #8cc79b;
+  --human-tint: #1c3024;
+  --human-ink: #a3d4ae;
+  --model: #b9a6f0;
+  --model-tint: #2a2340;
+  --model-ink: #c6b6f3;
+  --alert: #f0948a;
+  --alert-tint: #3f2220;
+  --alert-ink: #f4a79e;
+  --ramp-1: #1d2a37;
+  --ramp-2: #3a4c5e;
+  --ramp-3: #566e86;
+  --ramp-4: #7291ad;
+  --ramp-5: #8fb3d4;
+  --brand: #3550e0;
+  --on-brand: #eceef1;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --stroke-hair: 1px;
+  --stroke-base: 1.5px;
+  --stroke-em: 2.5px;
+  --opacity-recede: 0.45;
+  --font-display: "Inter Tight", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-math: Newsreader, Georgia, serif;
+}
+.figure-title { font-family: var(--font-display); font-size: 30px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; }
+.panel-title { font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.value { font-family: var(--font-sans); font-size: 22px; line-height: 26px; font-weight: 800; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 600; }
+.label-small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 14px; line-height: 21px; font-weight: 400; }
+.mono-label { font-family: var(--font-mono); font-size: 12.5px; line-height: 16px; font-weight: 450; }
+.mono-chip { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.math-var { font-family: var(--font-math); font-size: 17px; line-height: 22px; font-weight: 400; font-style: italic; }
+.figure-numeral { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 700; }
+.figure-head { font-family: var(--font-display); font-size: 26px; line-height: 1.1; font-weight: 700; }
+.figure-statement { font-family: var(--font-sans); font-size: 26px; line-height: 1.25; font-weight: 800; }
+.figure-label { font-family: var(--font-sans); font-size: 22px; line-height: 1.35; font-weight: 600; }
+.figure-detail { font-family: var(--font-sans); font-size: 19px; line-height: 1.35; font-weight: 500; }
+.figure-stamp { font-family: var(--font-sans); font-size: 19px; line-height: 1.2; font-weight: 800; letter-spacing: 0.08em; }
