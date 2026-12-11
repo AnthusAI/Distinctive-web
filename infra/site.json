@@ -15,7 +15,7 @@
     "configurationSet": "papyrus-distinctive",
     "eventTopicName": "papyrus-newsletter-events-distinctive"
   },
-  "papyrusVersion": "6.8.0",
+  "papyrusVersion": "6.9.0",
   "cms": {
     "staging": false,
     "cognitoDomainPrefix": "papyrus-distinctive-cms",
