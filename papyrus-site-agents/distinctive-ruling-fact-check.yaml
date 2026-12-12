@@ -14,6 +14,7 @@ safeToRepeat: false
 operations:
   stories_save_version: draft
   stories_set_stage: draft
+  stories_record_citation_check: draft
 tier: work
 template:
   trigger: A ruling Story enters the reporting stage. The wake is the automation's own story-stage trigger (reporting, then copywriting); this definition names it and the apply checks it, and it adds no listener.

@@ -1,0 +1,36 @@
+schemaVersion: 1
+id: distinctive-ruling-finish
+version: 1
+responsibility: improve
+procedure: distinctive.ruling.finish
+automation: distinctive.ruling.finish
+wakes:
+  stage:
+    'on': typesetting
+serialBy: subject
+paid: true
+safeToRepeat: false
+operations:
+  stories_link_concepts: draft
+  stories_link_related: draft
+  stories_complete_step: draft
+tier: work
+template:
+  trigger: A ruling Story enters the typesetting stage after its fact check and copy edit. The wake is the automation's own story-stage trigger; this definition names it and the apply checks it, and it adds no listener.
+  inputs: The Story's current version, its checklist, the ruling-finish skill, and the lens checks code can run. The editorial rules are read from the newsroom at run time.
+  decision: Which accepted Concepts the ruling is about, which related articles and References are worth linking, and what each of the AI-reader, search and social lens checks found.
+  mayWrite:
+  - The run record
+  - Concept tags and see-also links on the Story (draft)
+  - The checklist steps for Concepts, related content, and the reviews for AI readers, search and social previews, each closed by this agent by name with its findings (draft)
+  mustNever:
+  - Publish or schedule a Story, or move its stage
+  - Close the review of readers, which only a named person closes, or set a rating, which only a person confirms
+  - Create a Concept, or change the Story's text
+  seenAndReversed: The tags, links and the agent's step records are in the Story's history and checklist, labelled as this automation's; a person removes a tag or link or reopens a step.
+  records: One run record for each Story, with the policy version and rung, every gate answer, and the findings each step recorded.
+  fails: Closed. A lens problem the code found is not closed as done; the step stays open and the finding is reported.
+  costAndBound: One agent run for each Story, at most 12 work turns and one report, inside the site's monthly budget and the automation's limits.
+  measured: How many of its tags and links a person later removes. No measure is built yet.
+  gherkin:
+  - agent-completes-checklist-steps.feature
