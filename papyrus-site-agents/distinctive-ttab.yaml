@@ -1,7 +1,7 @@
 schemaVersion: 1
 id: distinctive-ttab
-version: 1
-responsibility: research
+version: 2
+responsibility: improve
 procedure: distinctive.ttab.ruling-analysis
 automation: distinctive.ttab
 wakes:
