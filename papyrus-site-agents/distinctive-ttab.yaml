@@ -1,7 +1,7 @@
 schemaVersion: 1
 id: distinctive-ttab
 version: 1
-responsibility: research
+responsibility: improve
 procedure: distinctive.ttab.ruling-analysis
 automation: distinctive.ttab
 wakes:
@@ -16,6 +16,9 @@ operations:
   stories_link_reference: draft
   stories_set_slug: draft
   stories_save_version: draft
+  stories_open_assignment: draft
+  ratings_suggest: propose
+  stories_record_research: draft
 tier: work
 template:
   trigger: 'A new TTAB Board decision: the TTAB monitor''s delivery to the Distinctive publication starts this procedure once for each decision, through the automation distinctive.ttab. The wake is the automation''s own monitor trigger; this definition names it and the apply checks it, and it adds no listener.'
