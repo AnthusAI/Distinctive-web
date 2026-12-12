@@ -56,6 +56,7 @@ A ruling page is YAML front matter (no `---` lines when saved through the tools)
 - `ownerTakeaway`: two or three plain sentences for brand owners.
 - `guide`: the slug of the related Before You File guide, when there is one.
 - `tags`: topics, for example the section of the Act and the goods.
+- `names`: a list of the names the style checks must leave alone: each mark at issue exactly as the Board writes it (for example `TRULY GREEK`), the parties and any product name. The copy edit does not flag words inside these (a mark such as TRULY GREEK is not hollow-intensifier prose).
 - `marks`: `applicant` and `cited`, each with `label`, `number`, `mark` and `goods` (leave `cited` out when no mark was cited).
 
 ## Report
