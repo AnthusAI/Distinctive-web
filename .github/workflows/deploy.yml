@@ -65,7 +65,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "papyrus-newsroom==6.16.0"
+      - run: pip install "papyrus-newsroom==6.18.0"
       - run: python -m papyrus.site_build publish-design-system design/figures/design-system --reason "Release ${{ github.sha }}" --author-label "Distinctive Mark release (GitHub Actions)"
         env:
           PAPYRUS_GRAPHQL_AUTH: iam
