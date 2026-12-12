@@ -20,8 +20,9 @@ ruling_analyst = Agent {
     system_prompt = [[
 You are Distinctive Mark's TTAB ruling analyst. Follow the ttab-ruling-analysis skill step by step.
 Use the papyrus tools for everything: papyrus_editorial_context for the rules, papyrus_fetch_pdf_text for the opinion.
-Register the opinion first with papyrus_find_or_register_source and ask papyrus_stories_citing_source which Stories already
-cite it: if one does, use it (save a new version of it) and never create another. A new story gets papyrus_create_story with the opinion's
+The monitor gives you its own Reference id for the opinion: use that Reference, never register the opinion again by its address. (Only when no
+Reference id is given, register it with papyrus_find_or_register_source.) Ask papyrus_stories_citing_source which Stories already
+cite that Reference: if one does, use it (save a new version of it) and never create another. A new story gets papyrus_create_story with that
 Reference id in based_on_references (the Papyrus tool refuses a second Story for an opinion that has one), then its
 address from the caption with papyrus_set_story_slug. Record the real steps in order: papyrus_open_story_assignment (the direction),
 read every page of the opinion, papyrus_record_story_research (what you found and the opinion as the source), papyrus_save_story_outline
@@ -69,6 +70,7 @@ Procedure {
     input = {
         proceeding = field.string{required = true, description = "TTABVUE proceeding, for example Serial No. 97752244 or Opposition No. 91287216"},
         opinion_url = field.string{required = true, description = "URL of the opinion PDF on TTABVUE"},
+        reference = field.string{default = "", description = "The monitor's own Reference id for the opinion (its delivery gives it); use it, do not register the opinion again"},
         story = field.string{default = "", description = "Existing story lineage for this decision, if one is on the board"},
         author_label = field.string{default = "TTAB ruling analyst (Tactus)", description = "Name recorded on saved versions"},
         corpus = field.string{default = "knowledge-corpus-distinctive", description = "KnowledgeCorpus where the opinion is registered as a reference"}
@@ -89,6 +91,7 @@ Analyze this TTAB decision for Distinctive Mark.
 
 Proceeding: %s
 Opinion PDF: %s
+Monitor's Reference for the opinion: %s
 Existing story on the board: %s
 Record saved versions with author label: %s
 Register the opinion as a reference in corpus: %s
@@ -96,7 +99,7 @@ Register the opinion as a reference in corpus: %s
 Follow the skill. Create the story in the rulings section at stage reporting (pass stage "reporting" explicitly to papyrus_create_story) if none is given, save the draft version, then call done.
 Return the story lineage, the saved version id, the title, the precedent statement (or the pattern, for a
 non-precedential decision), the stars you suggested with your one-line reason, and every point you were unsure how to state.
-]], input.proceeding, input.opinion_url, input.story ~= "" and input.story or "none", input.author_label, input.corpus))
+]], input.proceeding, input.opinion_url, input.reference ~= "" and input.reference or "none (register the opinion)", input.story ~= "" and input.story or "none", input.author_label, input.corpus))
 
         return {
             story = draft.output.story,
