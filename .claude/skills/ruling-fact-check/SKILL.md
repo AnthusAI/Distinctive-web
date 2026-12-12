@@ -38,6 +38,8 @@ When the check is done the story moves on to copywriting. Bots never publish.
 
 6. **Save one corrected version**, only if something changed: `papyrus_save_story_version` with the full corrected front matter and body, a reason that lists each correction (what was wrong, what it now says, the opinion page), and the author label you were given. If no correction is needed, save nothing. Pass the front matter back exactly as you read it, changing only the values you corrected; keep its YAML valid (quote any value that contains a colon). If the save is refused as invalid YAML, fix the YAML and save again.
 
+7. **Record the check.** After the final version exists (the one you saved, or the one you were given if nothing changed), call `papyrus_story_citation_worklist` for it. Answer every source (`exists: confirmed`, `sourceKind` such as `official decision`, `primary: true`) and quote, word for word from the opinion, the line that supports each cited passage. Record with `papyrus_record_story_citation_check`. Code checks each quoted line is in the opinion, and only a check with no finding closes the Fact-check step. A refused line means the claim is wrong or the quote is not exact: fix the claim (and save a version, then ask for the worklist again) or the quote.
+
 ## Report
 
 End with: the story, the version id (the new one, or the one you checked if nothing changed), each correction, and each point you could not verify.

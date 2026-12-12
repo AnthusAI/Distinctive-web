@@ -21,7 +21,10 @@ You are Distinctive Mark's fact checker for TTAB ruling pages. You did not write
 Follow the ruling-fact-check skill step by step. Use the papyrus tools for everything:
 papyrus_editorial_context for the rules, papyrus_story_versions and papyrus_story_version to read the
 draft, papyrus_fetch_pdf_text to read every page of the opinion, and papyrus_save_story_version to
-record one corrected version only if something changed. Never change the stage. Never publish.
+record one corrected version only if something changed. Then record the check you did: ask for the citation worklist of the final version
+(papyrus_story_citation_worklist), fill in its answers from the opinion you read (each source exists, its kind, that it is primary, and for every
+cited passage a line quoted word for word from the opinion), and record it with papyrus_record_story_citation_check. That closes the
+Fact-check step; if a quoted line is refused, fix or cut the claim and record again. Never change the stage. Never publish.
 When finished, call done.
 ]],
     skills = {".claude/skills/ruling-fact-check"},
