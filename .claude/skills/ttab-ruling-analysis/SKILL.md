@@ -16,7 +16,7 @@ The analysis creates the draft story at the reporting stage and stops. Later sta
 
 ## Steps
 
-1. **Check it is new.** Register the opinion as a Reference first (`papyrus_find_or_register_source`: it is found, not duplicated), then ask which Stories cite it (`papyrus_stories_citing_source`). If a Story already does, that Story is the decision's Story: do not make another; save a new version of it. Also search the board for the proceeding number and the caption (`papyrus stories show`, the rulings tracker).
+1. **Check it is new.** Register the opinion as a Reference first (`papyrus_find_or_register_source`: it is found, not duplicated), then ask which Stories cite it (`papyrus_stories_citing_source`). If a Story already does, that Story is the decision's Story: do not make another; save a new version of it. When you do create the story, pass the opinion's Reference id as `based_on_references` to `papyrus_create_story`: that is what ties the opinion to this one story, and the tool refuses a second story for it, naming the first. Also search the board for the proceeding number and the caption (`papyrus stories show`, the rulings tracker).
 
 2. **Load the rules.** Run `papyrus editorial context --section rulings` and read all of it: the publication's mission and policy (including "What we add"), and the rulings section's mission, policy, assignment guidance and kill criteria. The ruling fields are listed under "Front matter" below.
 
