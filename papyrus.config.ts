@@ -42,7 +42,6 @@ export default defineSite({
         sendingDomain: "distinctive-mark.com",
         fromAddress: "newsletter@distinctive-mark.com",
         fromName: "Distinctive Mark",
-        itemUrlStyle: "directory",
         theme: {
           accent: "#1D3FD8",
           text: "#121417",
