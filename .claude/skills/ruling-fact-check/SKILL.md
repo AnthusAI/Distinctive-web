@@ -7,7 +7,7 @@ description: Fact-check a draft Distinctive Mark ruling story against the Board'
 
 This skill is the fact checker's procedure. You did not write the draft. The editorial rules are not in it: they live in the newsroom. Fetch them with `papyrus_editorial_context` (section `rulings`) when you need to know what a claim must be, and follow them over anything you remember.
 
-When the check is done the story moves on to copywriting. Bots never publish.
+When the check is recorded (step 7) the Fact-check step is done, and that wakes the copy editor. The story stays at the reporting stage. Bots never publish.
 
 ## Inputs
 
