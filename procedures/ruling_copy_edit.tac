@@ -1,12 +1,20 @@
 -- papyrus-procedure-kind: distinctive.ruling.copy-edit
--- Distinctive Mark: ruling copy edit stage bot.
+-- Distinctive Mark: ruling copy edit.
 --
--- Runs when a ruling story enters the copywriting stage. Follows the ruling-copy-edit skill
+-- Runs when the Fact-check step of a ruling story becomes done, which only the fact-check agent's recorded check does (agent definition
+-- distinctive-ruling-copy-edit, a wake from the Item change feed). The wake names the checklist step, not a version, so the run reads the story's
+-- newest version itself. It does nothing for a story outside the rulings section. Follows the ruling-copy-edit skill
 -- (.claude/skills/ruling-copy-edit/SKILL.md) and fetches the editorial rules from the newsroom at run time.
--- It never changes the stage and never publishes: the engine moves the story on after a successful run
--- that returns a version and does not hold. Run from the repository root so the skill path resolves.
+-- It never changes the stage and never publishes. A fix that would change a legal fact ends the run failed, so Today lists it for a person.
+-- Run from the repository root so the skill path resolves.
+
+Toolset "papyrus_find_story" {
+    type = "plugin",
+    modules = {"papyrus_newsroom.tactus_tools"}
+}
 
 local done = require("tactus.tools.done")
+local json = require("tactus.io.json")
 
 Toolset "papyrus" {
     type = "plugin",
@@ -60,8 +68,13 @@ end
 
 Procedure {
     input = {
-        story = field.string{required = true, description = "Story lineage id"},
-        version = field.string{required = true, description = "Id of the version that entered the stage"},
+        story = field.string{required = true, description = "Story lineage id, from the wake"},
+        version = field.string{default = "", description = "The row the change was made on, from the wake: here the checklist step's, not a story version"},
+        change = field.string{default = ""},
+        what = field.string{default = ""},
+        step = field.string{default = ""},
+        state = field.string{default = ""},
+        actorKind = field.string{default = ""},
         versionNumber = field.number{default = 0},
         stage = field.string{default = ""},
         runKey = field.string{default = ""},
@@ -73,28 +86,40 @@ Procedure {
         version = field.string{required = true},
         hold = field.boolean{required = true},
         reason = field.string{required = true},
-        remaining_findings = field.array{required = true}
+        remaining_findings = field.array{required = true},
+        run_outcome = field.string{description = "nothing when the story is not a ruling; the runner records it"},
+        run_outcome_reason = field.string{description = "not_a_ruling"}
     },
     function(input)
+        local find_story = Tool.get("papyrus_find_story")
+        local located = find_story({story = input.story})
+        if not located.found or located.section ~= "rulings" then
+            return {
+                version = "",
+                hold = false,
+                reason = "",
+                remaining_findings = {},
+                run_outcome = "nothing",
+                run_outcome_reason = "not_a_ruling"
+            }
+        end
+
         local edited = work_until_done_then_report(ruling_copy_editor, string.format([[
-Copy-edit story %s, version %s (version number %s).
+Copy-edit story %s. Its newest version is %s: read that version and check it.
 Record any revision with author label: %s.
 Report the final version id (empty if you saved nothing), every finding that remains, and separately every
 finding that could only be fixed by changing a legal fact (changed_fact_findings, and their number as changed_fact_count).
-]], input.story, input.version, tostring(input.versionNumber), input.author_label))
+]], input.story, located.versionId, input.author_label))
 
         if (tonumber(edited.output.changed_fact_count) or 0) > 0 then
-            return {
-                version = input.version,
-                hold = true,
-                reason = "A fix would change a legal fact, so a person decides.",
-                remaining_findings = edited.output.remaining_findings
-            }
+            error("A fix would change a legal fact, so a person decides. Story " .. input.story .. ", version "
+                .. (edited.output.version ~= "" and edited.output.version or located.versionId) .. ". Findings left: "
+                .. json.encode(edited.output.changed_fact_findings))
         end
 
         local changed = edited.output.version ~= nil and edited.output.version ~= ""
         return {
-            version = changed and edited.output.version or input.version,
+            version = changed and edited.output.version or located.versionId,
             hold = false,
             reason = "",
             remaining_findings = edited.output.remaining_findings

@@ -3,8 +3,8 @@
 --
 -- Runs when a ruling story enters the reporting stage. Follows the ruling-fact-check skill
 -- (.claude/skills/ruling-fact-check/SKILL.md) and fetches the editorial rules from the newsroom at run time.
--- It never changes the stage and never publishes: the engine moves the story on after a successful run
--- that returns a version and does not hold. Run from the repository root so the skill path resolves.
+-- It never changes the stage and never publishes, and the engine moves nothing after it (the definition names no next stage). Recording
+-- its citation check closes the story's Fact-check step, which is what wakes the copy edit. Run from the repository root so the skill path resolves.
 
 local done = require("tactus.tools.done")
 
