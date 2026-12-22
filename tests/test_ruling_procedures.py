@@ -1,4 +1,4 @@
-"""The two ruling procedures that hand over through the checklist, run on the real Tactus runtime with fake Papyrus tools and a scripted agent (no model, no network).
+"""The ruling procedures' own checks and handovers, run on the real Tactus runtime with fake Papyrus tools and a scripted agent (no model, no network).
 
 Gherkin (observable behaviour; the executable checks are below):
 
@@ -22,11 +22,25 @@ Gherkin (observable behaviour; the executable checks are below):
 
   Scenario: The finish leaves alone what is not its own
     Then it does nothing for a story outside rulings, a published one, or one it already finished
+
+  Scenario: A consolidated decision gets one story, however many copies of its opinion arrive
+    Given a story of the decision, made from the copy filed under another of its proceeding numbers
+    When the analysis starts from this copy
+    Then it links the copy to that story and drafts nothing
+
+  Scenario: Two decisions with one caption are two stories
+    Given a story at the caption's address with other proceeding numbers, or with another decision date
+    Then the analysis drafts a new story at the caption address with its first proceeding number
+
+  Scenario: A story that may be the same decision is a person's question
+    Given a story at the caption's address that records no proceeding number
+    Then the run fails and drafts nothing
 """
 
 from __future__ import annotations
 
 import contextlib
+import json
 import re
 import sys
 import tempfile
@@ -120,6 +134,130 @@ def run_procedure(name: str, newsroom: Newsroom) -> dict:
         path = Path(folder) / name
         path.write_text(source.replace("local done = require", SCRIPTED_TOOLSET + "\nlocal done = require", 1), encoding="utf-8")
         return run(path, {"story": "story", "step": "any", "state": "done", "actorKind": "agent"})
+
+
+CAPTION_READER = re.compile(r"local function identify_decision\(first_page_text\)\n.*?\nend\n", re.DOTALL)
+SCRIPTED_CAPTION_READER = """local function identify_decision(first_page_text)
+    return Tool.get("scripted_caption_reader")({first_page_text = first_page_text})
+end
+"""
+CAPTION_READER_TOOLSET = SCRIPTED_TOOLSET.replace("scripted_agent", "scripted_caption_reader")
+QT_ADDRESS, QT_NUMBERS, QT_DATE = "in-re-qt-imaging-inc", ["Serial No. 98414157", "98414186"], "2026-12-07"
+
+
+class Board:
+    """The stories the analysis can meet, by address, and what it does about them."""
+
+    def __init__(self, *stories: dict, already_cited_by=()):
+        self.stories = {story["slug"]: story for story in stories}
+        self.already_cited_by = list(already_cited_by)
+        self.links, self.agent_messages, self.captions_read = [], [], []
+
+    def tools(self) -> types.ModuleType:
+        board, module = self, types.ModuleType(TOOLS_MODULE)
+
+        def papyrus_fetch_pdf_text(url: str, first_page: int = 1, last_page: int = 0) -> dict:
+            """The opinion's pages."""
+            return {"url": url, "pageCount": 24, "pages": [{"page": first_page, "text": "In re QT Imaging, Inc. Serial Nos. 98414157 and 98414186 (consolidated)"}]}
+
+        def papyrus_stories_citing_source(reference: str) -> list:
+            """The stories linked to a Reference."""
+            return board.already_cited_by
+
+        def papyrus_find_story(story: str) -> dict:
+            """Find a story."""
+            return {"found": True, **board.stories[story]} if story in board.stories else {"found": False, "story": story}
+
+        def papyrus_link_story_reference(story: str, reference: str, author_label: str, role: str = "", note: str = "", citation_key: str = "") -> dict:
+            """Link a Reference."""
+            board.links.append((story, reference, role))
+            return {"outcome": "created"}
+
+        def scripted_caption_reader(first_page_text: str) -> dict:
+            """Stands in for the model that reads the caption."""
+            board.captions_read.append(first_page_text)
+            return {"output": {"caption_address": QT_ADDRESS, "proceeding_numbers": QT_NUMBERS, "decision_date": QT_DATE}}
+
+        def scripted_agent(message: str) -> dict:
+            """Stands in for the analyst."""
+            board.agent_messages.append(message)
+            return {"output": {"story": "new-story", "version_id": "new-story-v3", "title": "A lesson", "precedent_or_pattern": "A pattern", "suggested_stars": 3, "stars_reason": "Useful", "uncertain_points": []}}
+
+        for tool in (papyrus_fetch_pdf_text, papyrus_stories_citing_source, papyrus_find_story, papyrus_link_story_reference, scripted_caption_reader, scripted_agent):
+            tool.__module__ = TOOLS_MODULE
+            setattr(module, tool.__name__, tool)
+        return module
+
+
+def story_at(slug: str, *, stage="reporting", **front_matter) -> dict:
+    return {"lineageId": f"story-at-{slug}", "slug": slug, "stage": stage, "section": "rulings", "versionId": f"story-at-{slug}-v2", "frontMatterJson": json.dumps(front_matter)}
+
+
+def analyze(board: Board, **inputs) -> dict:
+    source = (REPOSITORY / "procedures" / "ttab_ruling_analysis.tac").read_text(encoding="utf-8")
+    for pattern, scripted in ((AGENT_LOOP, SCRIPTED_LOOP), (CAPTION_READER, SCRIPTED_CAPTION_READER)):
+        source, replaced = pattern.subn(lambda _match, scripted=scripted: scripted, source)
+        assert replaced == 1, "the analysis has no agent call to script"
+    source = source.replace("local done = require", SCRIPTED_TOOLSET + CAPTION_READER_TOOLSET + "\nlocal done = require", 1)
+    with tempfile.TemporaryDirectory() as folder, fake_module(board.tools()), mock.patch.dict("os.environ", {"OPENAI_API_KEY": "unused-no-model-is-called"}):
+        path = Path(folder) / "ttab_ruling_analysis.tac"
+        path.write_text(source, encoding="utf-8")
+        return run(path, {"proceeding": "98414186", "opinion_url": "https://example.com/98414186/EXA_15.pdf", "reference": "copy-98414186", **inputs})
+
+
+class RulingAnalysisTest(unittest.TestCase):
+    def assert_drafts_at(self, address, board, **inputs):
+        outcome = analyze(board, **inputs)
+        self.assertTrue(outcome["success"], outcome["error"])
+        self.assertEqual("new-story", outcome["output"]["story"])
+        self.assertEqual([], board.links)
+        self.assertIn(f"Address for a new story: {address}\n", board.agent_messages[0])
+
+    def assert_adds_nothing(self, board, links):
+        outcome = analyze(board)
+        self.assertTrue(outcome["success"], outcome["error"])
+        self.assertEqual(f"story-at-{QT_ADDRESS}", outcome["output"]["story"])
+        self.assertEqual([], board.agent_messages)
+        self.assertEqual(links, board.links)
+        return outcome["output"]
+
+    def test_the_second_copy_of_a_consolidated_opinion_is_linked_and_not_drafted(self):
+        for numbers in ("Serial Nos. 98414157 and 98414186", "Serial No. 98414157"):
+            board = Board(story_at(QT_ADDRESS, title="QT", proceedingNumber=numbers, decisionDate=QT_DATE))
+            output = self.assert_adds_nothing(board, [(f"story-at-{QT_ADDRESS}", "copy-98414186", "based_on")])
+            self.assertIsNone(output.get("run_outcome"))
+
+    def test_a_story_at_the_numbered_address_is_found_too(self):
+        board = Board(story_at(QT_ADDRESS, proceedingNumber="Serial No. 90000001", decisionDate="2025-01-02"), story_at(f"{QT_ADDRESS}-98414157", proceedingNumber="98414157", decisionDate=QT_DATE))
+        outcome = analyze(board)
+        self.assertTrue(outcome["success"], outcome["error"])
+        self.assertEqual(f"story-at-{QT_ADDRESS}-98414157", outcome["output"]["story"])
+        self.assertEqual([], board.agent_messages)
+
+    def test_a_published_or_spiked_story_is_not_touched(self):
+        for stage in ("published", "spiked"):
+            board = Board(story_at(QT_ADDRESS, stage=stage, proceedingNumber="98414157", decisionDate=QT_DATE))
+            output = self.assert_adds_nothing(board, [])
+            self.assertEqual(("nothing", "decision_already_has_a_story"), (output["run_outcome"], output["run_outcome_reason"]))
+
+    def test_a_decision_with_no_story_is_drafted_at_its_caption_address(self):
+        self.assert_drafts_at(QT_ADDRESS, Board())
+
+    def test_another_decision_with_the_same_caption_is_drafted_at_a_numbered_address(self):
+        for other in ({"proceedingNumber": "Serial No. 97674016", "decisionDate": QT_DATE}, {"proceedingNumber": "Serial No. 98414157", "decisionDate": "2025-03-04"}):
+            self.assert_drafts_at(f"{QT_ADDRESS}-98414157", Board(story_at(QT_ADDRESS, **other)))
+
+    def test_a_story_that_records_no_number_stops_the_run_for_a_person(self):
+        board = Board(story_at(QT_ADDRESS))
+        outcome = analyze(board)
+        self.assertFalse(outcome["success"])
+        self.assertIn("a person decides", outcome["error"])
+        self.assertEqual(([], []), (board.agent_messages, board.links))
+
+    def test_a_given_story_or_a_reference_that_has_one_skips_the_check(self):
+        for board, inputs in ((Board(), {"story": "given-story"}), (Board(already_cited_by=[{"storyLineageId": "its-story"}]), {})):
+            self.assert_drafts_at("from the caption", board, **inputs)
+            self.assertEqual([], board.captions_read)
 
 
 COPY_EDIT_REPORT = {"version": "story-v2", "remaining_findings": [], "changed_fact_findings": [], "changed_fact_count": 0}

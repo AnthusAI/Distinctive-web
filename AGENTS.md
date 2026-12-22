@@ -204,7 +204,7 @@ Known gaps:
 
 - References created by the monitor have a source link that returns 404 (Papyrus PPY-401430).
 - The procedure can't run editorial checks itself (PPY-aa63ae).
-- The procedure isn't told about an existing story for the same decision (planned in PPY-9ff95b's duplicate checks).
+- Papyrus refuses a second story for one Reference, but not for two References that hold the same opinion. The ruling analysis covers consolidated decisions itself, by caption address, proceeding number and decision date.
 - There is no `notability` field. The editors' star ratings (suggested by agents with `papyrus stories suggest-rating`, confirmed by a person) decide what the Rulings page and the home page feature, through `page.prominent` in `web/hooks.py`.
 - A reused Reference is not updated when its decision is redesignated (dist-8c0a26).
 
