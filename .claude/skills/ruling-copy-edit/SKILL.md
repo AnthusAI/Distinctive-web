@@ -1,17 +1,17 @@
 ---
 name: ruling-copy-edit
-description: Copy-edit a fact-checked Distinctive Mark ruling story by running the newsroom's editorial checks, fixing the findings and applying house style, and saving a revision. Use when a ruling story enters the copywriting stage or when asked to copy-edit or run the editorial checks on a ruling page. Never changes a legal fact. The same document guides Claude Code and the Tactus copy-edit bot.
+description: Copy-edit a fact-checked Distinctive Mark ruling story by running the newsroom's editorial checks, fixing the findings and applying house style, and saving a revision. Use when a ruling story's Fact-check step is done or when asked to copy-edit or run the editorial checks on a ruling page. Never changes a legal fact. The same document guides Claude Code and the Tactus copy-edit bot.
 ---
 
 # Ruling copy edit
 
 This skill is the copy editor's procedure. The editorial rules are not in it: they live in the newsroom and change there. Fetch them at the start of every run and follow them over anything you remember.
 
-When the copy edit is done the story moves to typesetting, where an editor reviews and publishes. Bots never publish.
+When the copy edit is done the story stays at the reporting stage, where an editor reviews and publishes it. Bots never publish.
 
 ## Inputs
 
-- A ruling story (lineage) at the copywriting stage, already fact-checked.
+- A ruling story (lineage) whose Fact-check step is done.
 
 ## Steps
 
