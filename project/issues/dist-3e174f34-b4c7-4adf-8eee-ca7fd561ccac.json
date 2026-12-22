@@ -1,0 +1,27 @@
+{
+  "id": "dist-3e174f34-b4c7-4adf-8eee-ca7fd561ccac",
+  "title": "One story for a consolidated TTAB decision, however many copies arrive",
+  "description": "The Board files one consolidated opinion under each application number, the monitor delivers each copy as its own Reference, and the ruling analysis drafted a story for each (In re QT Imaging, Serial Nos. 98414157 and 98414186, 2026-12-21). Before drafting, the analysis must look for a story of the same decision by caption address, proceeding number and decision date, link the copy to it and draft nothing. Two decisions that share a caption stay two stories.",
+  "type": "bug",
+  "status": "in_progress",
+  "priority": 1,
+  "assignee": null,
+  "creator": null,
+  "parent": "dist-91471a86-d6f4-48b2-a58b-e2d8553927f0",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-22T17:54:46.465613Z",
+  "updated_at": "2026-12-22T17:54:46.891700Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {
+    "project_label": "dist",
+    "source": "shared"
+  },
+  "agent": {
+    "platform": "claude_code",
+    "model": "Claude Opus 5.6"
+  }
+}

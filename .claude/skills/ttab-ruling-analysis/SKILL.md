@@ -18,6 +18,8 @@ The analysis creates the draft story at the reporting stage and stops. Later sta
 
 1. **Check it is new.** Use the Reference the monitor gave you for the opinion (its id is in the run's input); register the opinion by its address (`papyrus_find_or_register_source`) only when none is given. Then ask which Stories cite it (`papyrus_stories_citing_source`). If a Story already does, that Story is the decision's Story: do not make another; save a new version of it. When you do create the story, give it the type `article` (`story_type`) and pass the opinion's Reference id as `based_on_references` to `papyrus_create_story`: that is what ties the opinion to this one story, and the tool refuses a second story for it, naming the first. Also search the board for the proceeding number and the caption (`papyrus stories show`, the rulings tracker).
 
+   The Board files one consolidated opinion under every proceeding it decides, and each copy arrives as its own Reference. A story of the same decision under another of its proceeding numbers is the decision's story: link the new copy to it (`based_on`) and draft nothing. The Tactus procedure makes this check itself before it starts you. By hand, read the numbers in the caption and look up each one. A taken address is a warning, not a naming problem: read the story that holds it before you choose another address. Two decisions with the same caption but different proceeding numbers or dates are different decisions, and the second takes the caption address with its first proceeding number at the end.
+
 2. **Load the rules.** Run `papyrus editorial context --section rulings` and read all of it: the publication's mission and policy (including "What we add"), and the rulings section's mission, policy, assignment guidance and kill criteria. The ruling fields are listed under "Front matter" below.
 
 3. **Read the whole opinion first.** Get the PDF from TTABVUE and read every page before writing. Note the slip-opinion page of every fact you may use. Work from the opinion only: no secondary reporting, and no fact, number, name or quotation that is not in it.
@@ -46,7 +48,7 @@ A ruling page is YAML front matter (no `---` lines when saved through the tools)
 - `precedent`: precedential decisions only, the rule in one or two sentences without party names.
 - `dek`: two or three sentences on why the rule or lesson matters.
 - `summary`: one listing line, rule or lesson first.
-- `proceeding` and `proceedingNumber`: for example `Ex parte appeal` and `Serial No. 97752244`.
+- `proceeding` and `proceedingNumber`: for example `Ex parte appeal` and `Serial No. 97752244`. For a consolidated decision name every number in the caption, for example `Serial Nos. 98414157 and 98414186`.
 - `issue` (short, for filters, for example `§2(d)`) and `issueLabel` (the long form).
 - `outcome`: as the Board states it, for example `Refusal affirmed`.
 - `precedential`: `true` or `false`.
