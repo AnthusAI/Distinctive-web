@@ -1,0 +1,42 @@
+schemaVersion: 1
+id: distinctive-ruling-finish
+version: 1
+responsibility: improve
+procedure: distinctive.ruling.finish
+wakes:
+  changes:
+  - {kind: Item, change: step_changed, filter: {step: copy_edit, state: done, actorKind: agent}}
+serialBy: subject
+paid: true
+safeToRepeat: false
+operations:
+  stories_link_concepts: draft
+  stories_link_reference: draft
+  stories_link_related: draft
+  stories_save_version: draft
+  stories_record_citation_check: draft
+  stories_complete_step: draft
+tier: work
+template:
+  trigger: The Copy-edit step of a Story's checklist becomes done, closed by an agent (the ruling copy edit closes it when the final version's editorial check has no error; the check alone closes it as the system, which does not wake this). It arrives from the Item change feed through the site's wake queue, after the site's quiet window for a paid agent, and from nowhere else. The run does nothing, and calls no model, for a Story outside the rulings section, past the review stage, or whose newest version this agent already saved.
+  inputs: The Story's newest saved version when the run starts (the wake names the step, not a version), the accepted Concepts, the suggested links, the opinion PDF when the citation check is recorded again, the lens checks code can run, and the ruling-finish skill. The editorial rules are read from the newsroom at run time.
+  decision: Which accepted Concepts the ruling is about, which related Stories and References are worth linking and on which existing words, whether each cited passage of the final text is still supported by a line of the opinion, and what the AI-reader, search and social lens checks found.
+  mayWrite:
+  - The run record
+  - Concept tags, see-also links and Reference links on the Story (draft)
+  - One version of the Story that only puts links to other Stories on words it already has (draft)
+  - The citation check of the final text, which code verifies against the opinion and which closes the Fact-check step (draft)
+  - The checklist steps for Concepts, related content, and the reviews for AI readers, search and social previews, each closed by this agent by name with its findings (draft)
+  mustNever:
+  - Publish or schedule a Story, or move its stage
+  - Close the review of readers, which only a named person closes, or set a rating, which only a person confirms
+  - Skip a step, or mark one not applicable
+  - Create a Concept, or change a word of the Story's text or its front matter
+  - 'Write above its rung: a refused write leaves the Story where it is and says why'
+  seenAndReversed: The tags, links, any version and the agent's step records are in the Story's history and checklist, labelled as this automation's; a person removes a tag or link, restores the earlier version or reopens a step.
+  records: One run record for each Story, with the policy version and rung, every gate answer, each step closed with its findings and each step left open with the reason.
+  fails: Closed. A lens problem the code found, a tag with no public page, missing related links or an unsupported passage leaves that step open and is reported. A run that changed more than a link ends failed, naming both versions, and Today lists it; a write the rung does not allow is refused and recorded.
+  costAndBound: One agent run for each Story, at most 12 work turns and one report, inside the site's monthly budget and the automation's limits and hop limit. Recording the citation check wakes the copy edit once more, which sees the version is already copy-edited and stops without a model call.
+  measured: How many of its tags and links a person later removes. No measure is built yet.
+  gherkin:
+  - agent-completes-checklist-steps.feature
