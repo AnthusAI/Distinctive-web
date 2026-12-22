@@ -7,7 +7,7 @@ description: Copy-edit a fact-checked Distinctive Mark ruling story by running t
 
 This skill is the copy editor's procedure. The editorial rules are not in it: they live in the newsroom and change there. Fetch them at the start of every run and follow them over anything you remember.
 
-When the copy edit is done the story stays at the reporting stage, where an editor reviews and publishes it. Bots never publish.
+When the copy edit is done and the final version's check has no error, the procedure closes the Copy-edit step (you never close a step yourself), and that wakes the ruling finisher. The story stays at the reporting stage, where an editor reviews and publishes it. Bots never publish.
 
 ## Inputs
 

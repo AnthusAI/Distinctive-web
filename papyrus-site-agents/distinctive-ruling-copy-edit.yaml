@@ -1,6 +1,6 @@
 schemaVersion: 1
 id: distinctive-ruling-copy-edit
-version: 2
+version: 3
 responsibility: improve
 procedure: distinctive.ruling.copy-edit
 automation: distinctive.ruling.copy-edit
@@ -13,14 +13,16 @@ safeToRepeat: false
 operations:
   stories_check_version: observe
   stories_save_version: draft
+  stories_complete_step: draft
 tier: work
 template:
-  trigger: The Fact-check step of a Story's checklist becomes done, closed by an agent (the ruling fact checker records its check, which closes the step). It arrives from the Item change feed through the site's wake queue, after the site's quiet window for a paid agent, and from nowhere else. The run does nothing for a Story outside the rulings section. It cannot start before the fact check has closed its step, and nothing else wakes it.
+  trigger: The Fact-check step of a Story's checklist becomes done, closed by an agent (the ruling fact checker records its check, which closes the step). It arrives from the Item change feed through the site's wake queue, after the site's quiet window for a paid agent, and from nowhere else. The run does nothing, and calls no model, for a Story outside the rulings section or one whose newest version a copy edit or the ruling finish already saved. Closing the Copy-edit step is what hands the Story to the ruling finish. It cannot start before the fact check has closed its step, and nothing else wakes it.
   inputs: The Story's newest saved version when the run starts (the wake names the step, not a version), the editorial checks' findings for it, and the ruling-copy-edit skill. The editorial rules and house style are read from the newsroom at run time.
   decision: Which findings to fix in the wording, and which to leave because a fix would change a legal fact, holding, quotation, pin cite or citation; those are returned, never fixed.
   mayWrite:
   - The run record, and the stored result of the editorial check of a version
   - One revised version of the Story, only when something changed (draft)
+  - The Copy-edit step of the Story's checklist, closed by this agent by name only when the final version's editorial check finished with no error (draft)
   mustNever:
   - Change a legal fact, holding, quotation, pin cite or citation
   - Publish or schedule a Story
@@ -28,7 +30,7 @@ template:
   - 'Write above its rung: a refused write leaves the Story where it is and says why'
   seenAndReversed: The revised version is in the Story's version history, labelled as this automation's; a run that held the Story ends failed on the Automation page and on Today with the reason. A person restores the earlier version.
   records: One run record for each Story, with the policy version and rung, every gate answer, the remaining findings and those left because a fix would change a legal fact.
-  fails: Closed. An error finding that survives, or one whose fix would change a legal fact, ends the run failed with the reason, which Today lists for a person; a failed or timed-out run leaves the Story as it is; a write the rung does not allow is refused and recorded.
+  fails: Closed. An error finding that survives, one whose fix would change a legal fact, or an editorial check that did not finish, ends the run failed and leaves the Copy-edit step open, with the reason, which Today lists for a person; a failed or timed-out run leaves the Story as it is; a write the rung does not allow is refused and recorded.
   costAndBound: One copy-editor agent run for each Story, at most 12 work turns and one report, inside the site's monthly budget and the automation's limits and hop limit.
   measured: How many of its revisions a person later reverses, and how many findings remain when a person publishes. No measure is built yet.
   gherkin:
