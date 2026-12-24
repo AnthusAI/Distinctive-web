@@ -20,6 +20,10 @@ Gherkin (observable behaviour; the executable checks are below):
     Then the run succeeds
     But a version that changes a word or the front matter fails the run
 
+  Scenario: The finish closes the draft step once the ruling has saved text
+    When the finish has run on a ruling whose newest version has text
+    Then the Write-the-draft step is closed by the finisher by name, and not when the text is empty
+
   Scenario: The finish leaves alone what is not its own
     Then it does nothing for a story outside rulings, a published one, or one it already finished
 
@@ -323,6 +327,17 @@ class RulingFinishTest(unittest.TestCase):
 
         _, outcome = self.finished(work=work)
         self.assertFalse(outcome["success"])
+
+    def test_the_draft_step_is_closed_by_name_once_the_ruling_has_text(self):
+        room, outcome = self.finished()
+        self.assertTrue(outcome["success"], outcome["error"])
+        self.assertEqual([("draft", FINISHER)], [(step, author) for step, author, _ in room.closed])
+        self.assertIn("story-v1", room.closed[0][2])
+
+    def test_the_draft_step_stays_open_when_the_ruling_has_no_text(self):
+        room, outcome = self.finished(body="  \n")
+        self.assertTrue(outcome["success"], outcome["error"])
+        self.assertEqual([], room.closed)
 
     def test_the_agent_is_told_to_record_the_citation_check_only_when_the_text_changed_after_the_fact_check(self):
         room, _ = self.finished()

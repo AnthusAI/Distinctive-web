@@ -7,6 +7,8 @@
 -- skill (.claude/skills/ruling-finish/SKILL.md): Concepts, related content, the citation check of the final text, and the reviews for AI readers,
 -- search and social previews, each recorded on the checklist by this agent. It may put a link on words the story already has and changes no word:
 -- this file compares the text before and after and fails the run on any other change.
+-- It also closes the Write-the-draft step, by name, once the ruling has saved text: the ruling analysis may not mark a step itself, and nothing else
+-- closes it, so without this a ruling never reaches the review stage.
 -- It never closes the review of readers, never rates, never moves the stage and never publishes.
 -- Run from the repository root so the skill path resolves.
 
@@ -16,6 +18,11 @@ Toolset "papyrus_find_story" {
 }
 
 Toolset "papyrus_story_versions" {
+    type = "plugin",
+    modules = {"papyrus_newsroom.tactus_tools"}
+}
+
+Toolset "papyrus_complete_story_step" {
     type = "plugin",
     modules = {"papyrus_newsroom.tactus_tools"}
 }
@@ -153,6 +160,15 @@ Report each step you closed with its note, and each step you left open and why.
         if words_of(after.bodyMarkus) ~= words_of(before.bodyMarkus) or after.frontMatterJson ~= before.frontMatterJson then
             error("The finish changed more than a link in story " .. input.story .. ": version " .. after.versionId
                 .. " differs in its words or front matter from " .. before.versionId .. ". A person restores the earlier version.")
+        end
+
+        if string.find(after.bodyMarkus, "%S") then
+            Tool.get("papyrus_complete_story_step")({
+                story = input.story,
+                step = "draft",
+                note = "The ruling text is saved: version " .. after.versionId .. " was fact-checked and copy-edited.",
+                author_label = input.author_label
+            })
         end
 
         return {
