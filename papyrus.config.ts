@@ -33,6 +33,9 @@ export default defineSite({
       edgeDistributionArn: "arn:aws:cloudfront::712236451410:distribution/EHJUVNTK7AFXH",
     },
     stagingBuild: { enabled: false },
+    // The NAME of the SSM parameter the always-on agents' runs read their model key from (a name, not a secret). The change feed starts a run with
+    // this name only; a catch-up takes it from the router instead, which is how finish failed with "Incorrect API key provided: None" on 2026-12-25.
+    agents: { openAiKeyParameter: "/amplify/shared/d2xke8ygmrzqpp/OPENAI_API_KEY" },
     plugins: [
       {
         name: "newsletter",

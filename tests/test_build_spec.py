@@ -12,6 +12,9 @@ Gherkin (observable behaviour; the executable checks are below):
       | papyrus.site_build apply-definitions   |
       | papyrus.site_build sync-schedules --brand distinctive|
 
+  Scenario: A run started by the change feed finds the model key
+    Then "papyrus.config.ts" names the SSM parameter "/amplify/shared/d2xke8ygmrzqpp/OPENAI_API_KEY" as agents.openAiKeyParameter
+
   Scenario: The build installs the Papyrus CLI at the version the site pins
     Then the CLI version in "amplify.yml" equals "papyrusVersion" in "infra/site.json"
 """
@@ -42,6 +45,10 @@ class BuildSpecTest(unittest.TestCase):
             following = [index for index, line in enumerate(lines) if index > position and wanted in line]
             self.assertTrue(following, f"no command containing {wanted!r} after position {position}")
             position = following[0]
+
+    def test_the_change_feed_run_names_the_model_key_parameter(self):
+        config = (REPOSITORY / "papyrus.config.ts").read_text(encoding="utf-8")
+        self.assertIn('agents: { openAiKeyParameter: "/amplify/shared/d2xke8ygmrzqpp/OPENAI_API_KEY" }', config)
 
     def test_the_cli_version_is_the_pinned_version(self):
         self.assertIn(f'"papyrus-newsroom[markus]=={self.site["papyrusVersion"]}"', self.spec)
