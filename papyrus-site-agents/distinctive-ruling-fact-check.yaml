@@ -1,21 +1,25 @@
 schemaVersion: 1
 id: distinctive-ruling-fact-check
-version: 2
+version: 3
 responsibility: fact_check
 procedure: distinctive.ruling.fact-check
 automation: distinctive.ruling.fact-check
 wakes:
-  stage:
-    'on': reporting
+  changes:
+  - kind: Item
+    change: stage_entered
+    filter:
+      stage: reporting
 serialBy: subject
 paid: true
 safeToRepeat: false
 operations:
-  stories_save_version: draft
   stories_record_citation_check: draft
+  stories_save_version: draft
 tier: work
 template:
-  trigger: A ruling Story enters the reporting stage, and the TTAB analysis run that wrote it has finished. The wake is the automation's own story-stage trigger (reporting, with no next stage, so the Story stays where it is); this definition names it and the apply checks it, and it adds no listener. Closing the Fact-check step is what hands the Story to the copy edit.
+  trigger: 'A ruling Story enters the reporting stage (from the Item change feed), and the TTAB analysis run that wrote it has finished. The Story stays where it is: this agent moves it nowhere. Closing
+    the Fact-check step is what hands the Story to the copy edit.'
   inputs: The draft version that entered the stage, the whole opinion PDF read page by page, and the ruling-fact-check skill. The editorial rules are read from the newsroom at run time.
   decision: Whether every fact, holding, quotation, pin cite and citation in the draft is in the opinion; what to correct, and what cannot be verified. It did not write the draft.
   mayWrite:
@@ -27,9 +31,11 @@ template:
   - Move the Story to another stage
   - Change anything the opinion does not support, or fill a gap from memory
   - 'Write or move above its rung: a refused write or move leaves the Story where it is and says why'
-  seenAndReversed: The corrected version and the step's record are in the Story's version history and checklist, labelled as this automation's; a flag review request says when the Story was held. A person restores the earlier version or reopens the step.
+  seenAndReversed: The corrected version and the step's record are in the Story's version history and checklist, labelled as this automation's; a flag review request says when the Story was held. A person
+    restores the earlier version or reopens the step.
   records: One run record for each Story and version, with the policy version and rung, every gate answer, the corrections, the points that could not be verified and whether the opinion was read in full.
-  fails: Closed. A run that could not read the opinion holds the Story with a flag review request; a failed or timed-out run leaves it in reporting with a flag; a run the rung does not allow is refused and recorded.
+  fails: Closed. A run that could not read the opinion holds the Story with a flag review request; a failed or timed-out run leaves it in reporting with a flag; a run the rung does not allow is refused
+    and recorded.
   costAndBound: One fact-checker agent run for each Story and version, at most 12 work turns and one report, inside the site's monthly budget and the automation's limits and hop limit.
   measured: How many corrections a person later reverses and how many errors a person finds after this check. No measure is built yet.
   gherkin:
