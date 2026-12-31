@@ -36,9 +36,9 @@ class AgentDefinitionsTest(unittest.TestCase):
         problems = [f"{problem.definition} {problem.line}: {problem.message}" for problem in loaded.problems]
         self.assertEqual([], problems)
 
-    def test_the_fact_check_starts_on_reporting_and_moves_nothing(self):
+    def test_the_fact_check_starts_when_a_ruling_enters_reporting_from_the_change_feed(self):
         wakes = yaml.safe_load((DEFINITIONS / "distinctive-ruling-fact-check.yaml").read_text(encoding="utf-8"))["wakes"]
-        self.assertEqual({"stage": {"on": "reporting"}}, wakes)
+        self.assertEqual({"changes": [{"kind": "Item", "change": "stage_entered", "filter": {"stage": "reporting"}}]}, wakes)
 
     def test_the_copy_edit_starts_when_an_agent_closes_the_fact_check_step(self):
         wakes = yaml.safe_load((DEFINITIONS / "distinctive-ruling-copy-edit.yaml").read_text(encoding="utf-8"))["wakes"]
