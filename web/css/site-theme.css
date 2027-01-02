@@ -35,6 +35,11 @@
   --ds-display-font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --ds-text-font: "Inter", system-ui, sans-serif;
   --ds-mono-font: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* One body text size, for a story's paragraphs and for the summaries on listing pages */
+  --papyrus-text-body-size: 19px;
+  --papyrus-text-body-line: 1.65;
+
   --ds-page-width: 1280px;
   --ds-gutter: 24px;
 }
@@ -1222,8 +1227,8 @@ img {
 
 .ds-lead-story__dek {
   margin: 0;
-  font-size: 21px;
-  line-height: 1.5;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
   max-width: 700px;
   text-wrap: pretty;
@@ -1262,14 +1267,14 @@ img {
 }
 
 .ds-board-ruling__caption {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .ds-board-ruling__summary {
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
 }
 
@@ -1443,8 +1448,8 @@ img {
   margin: 0;
   padding-top: 12px;
   border-top: 1px solid var(--ds-dark-rule);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-dark-body);
 }
 
@@ -1487,8 +1492,8 @@ img {
 
 .ds-commentary-card__dek {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
 }
 
@@ -1599,8 +1604,8 @@ img {
 
 .ds-notable-hero__dek {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
   max-width: 680px;
 }
@@ -1689,8 +1694,8 @@ img {
 
 .ds-notable-card__dek {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
 }
 
@@ -1834,15 +1839,15 @@ img {
 .ds-ruling-row__caption {
   margin: 0;
   font-family: var(--ds-display-font);
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .ds-ruling-row__summary {
   margin: 2px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
   max-width: 760px;
 }
@@ -2136,8 +2141,8 @@ img {
 
 .ds-wire-row__take {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
 }
 
@@ -2333,8 +2338,8 @@ img {
   display: flex;
   flex-direction: column;
   gap: 22px;
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
 }
 
 .ds-prose > * {
@@ -3079,8 +3084,8 @@ img {
 
 .ds-guide-card__dek {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--papyrus-text-body-size);
+  line-height: var(--papyrus-text-body-line);
   color: var(--ds-body-text);
 }
 
