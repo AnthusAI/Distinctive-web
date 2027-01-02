@@ -1,0 +1,20 @@
+{
+  "id": "dist-e8c5a74d-3d77-41fa-ab04-0c35a9e04a2c",
+  "title": "Index page summaries use the same text size as articles",
+  "description": "Ryan, 2027-01-02: body text on index pages must be the height it is on article pages, where it is correct. One pair of CSS properties (--papyrus-text-body-size, --papyrus-text-body-line) holds it, shared with Papyrus.\n\nScenario: A reader moves from an index page to a story\n  Given published stories\n  When I open an index page and a story at phone and desktop widths\n  Then every summary has the font size and line height of the story's paragraphs",
+  "type": "task",
+  "status": "closed",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2027-01-02T15:40:13.056493461Z",
+  "updated_at": "2027-01-02T15:40:23.827044427Z",
+  "closed_at": "2027-01-02T15:40:23.827012696Z",
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
